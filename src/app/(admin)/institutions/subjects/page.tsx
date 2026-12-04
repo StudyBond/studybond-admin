@@ -71,6 +71,21 @@ const COLOUR_OPTIONS = [
   "slate",
 ].map((value) => ({ label: value, value }));
 
+type Department = "SCIENCE" | "ART" | "COMMERCIAL";
+
+/**
+ * The secondary-school departments that usually take a subject. Students
+ * see English first, then their own department's subjects; the Duel picker
+ * uses them for its Science / Art / Commercial tabs. A subject can be in
+ * more than one (Mathematics: Science and Commercial). Leave a compulsory
+ * subject like English with none: it shows for everyone.
+ */
+const DEPARTMENTS: Array<{ value: Department; label: string }> = [
+  { value: "SCIENCE", label: "Science" },
+  { value: "ART", label: "Art" },
+  { value: "COMMERCIAL", label: "Commercial" },
+];
+
 export default function SubjectCataloguePage() {
   const queryClient = useQueryClient();
   const catalogueQuery = useAdminSubjectCatalogue();
@@ -126,7 +141,7 @@ export default function SubjectCataloguePage() {
   const updateMutation = useMutation({
     mutationFn: (input: {
       id: number;
-      patch: { iconName?: string; colorToken?: string; isActive?: boolean };
+      patch: { iconName?: string; colorToken?: string; isActive?: boolean; departments?: Department[] };
     }) =>
       adminInstitutionsApi.updateSubject(input.id, input.patch, {
         stepUpToken: stepUp?.stepUpToken,
@@ -158,7 +173,7 @@ export default function SubjectCataloguePage() {
 
       <PageHeader
         title="Subject catalogue"
-        description="Every subject any institution can offer. Adding one here does not switch it on anywhere; you then attach it to an institution."
+        description="Every subject any institution can offer. Adding one here does not switch it on anywhere; you then attach it to an institution. Departments decide the order students see: English first, then their own department's subjects."
       />
 
       {!canEdit ? (
@@ -283,6 +298,40 @@ export default function SubjectCataloguePage() {
                     {subject.institutionCount === 1 ? "" : "s"}
                     {subject.aliases.length > 0 ? ` · also written ${subject.aliases.join(", ")}` : ""}
                   </p>
+                </div>
+
+                <div className="space-y-1.5">
+                  <span className="block text-[length:var(--sb-text-xs)] text-[var(--sb-text-secondary)]">
+                    Departments
+                  </span>
+                  <div className="flex gap-1.5" role="group" aria-label={`Departments for ${subject.canonicalName}`}>
+                    {DEPARTMENTS.map((department) => {
+                      const current = (subject.departments ?? []) as Department[];
+                      const on = current.includes(department.value);
+                      return (
+                        <Button
+                          key={department.value}
+                          variant={on ? "primary" : "secondary"}
+                          size="sm"
+                          aria-pressed={on}
+                          disabled={!canEdit || updateMutation.isPending}
+                          onClick={() =>
+                            updateMutation.mutate({
+                              id: subject.id,
+                              patch: {
+                                /* Kept in Science, Art, Commercial order. */
+                                departments: DEPARTMENTS.map((d) => d.value).filter((d) =>
+                                  d === department.value ? !on : current.includes(d),
+                                ),
+                              },
+                            })
+                          }
+                        >
+                          {department.label}
+                        </Button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 <div className="flex flex-wrap items-end gap-2">
