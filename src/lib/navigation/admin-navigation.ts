@@ -12,6 +12,7 @@ import {
   Images,
   LayoutDashboard,
   LibraryBig,
+  Megaphone,
   ListFilter,
   ScrollText,
   Settings,
@@ -78,6 +79,12 @@ export const adminNavigation: AdminNavGroup[] = [
             label: "Premium insights",
             icon: Sparkles,
             description: "Subscription revenue and conversion trends",
+          },
+          {
+            href: "/analytics/sign-ups",
+            label: "Where students heard",
+            icon: Megaphone,
+            description: "How new students found StudyBond, and who went on to pay",
           },
           {
             href: "/analytics/system-health",

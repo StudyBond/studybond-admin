@@ -106,6 +106,11 @@ export type AdminPremiumInsightsResponse = JsonResponse<
   "get",
   200
 >;
+export type AdminSignupSourcesResponse = JsonResponse<
+  "/api/admin/analytics/signup-sources",
+  "get",
+  200
+>;
 export type AdminSystemHealthResponse = JsonResponse<
   "/api/admin/analytics/system-health",
   "get",

@@ -36,6 +36,7 @@ export interface paths {
                         targetScore?: number;
                         /** @enum {string} */
                         department?: "SCIENCE" | "ART" | "COMMERCIAL";
+                        parentConsentVersion: string;
                         deviceId?: string;
                         deviceName?: string;
                         device?: {
@@ -345,6 +346,343 @@ export interface paths {
         /**
          * Login
          * @description Login user. Premium device registration may require OTP approval.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** Format: email */
+                        email: string;
+                        password: string;
+                        deviceId?: string;
+                        deviceName?: string;
+                        device?: {
+                            installationId?: string;
+                            deviceId?: string;
+                            deviceName?: string;
+                            platform?: string;
+                            platformVersion?: string;
+                            osName?: string;
+                            osVersion?: string;
+                            browserName?: string;
+                            browserVersion?: string;
+                            model?: string;
+                            manufacturer?: string;
+                            appVersion?: string;
+                            language?: string;
+                            timezone?: string;
+                            vendor?: string;
+                            fingerprintSeed?: string;
+                            userAgent?: string;
+                            screenWidth?: number;
+                            screenHeight?: number;
+                            colorDepth?: number;
+                            pixelRatio?: number;
+                            deviceMemory?: number;
+                            hardwareConcurrency?: number;
+                            maxTouchPoints?: number;
+                        };
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            user: {
+                                id: number;
+                                /** Format: email */
+                                email: string;
+                                fullName: string;
+                                isPremium: boolean;
+                                role: string;
+                            };
+                            accessToken: string;
+                            refreshToken: string;
+                            /** @enum {boolean} */
+                            requiresOTP: false;
+                            message?: string;
+                        } | {
+                            /** @enum {boolean} */
+                            requiresOTP: true;
+                            /** @enum {string} */
+                            verificationType: "EMAIL_VERIFICATION" | "DEVICE_REGISTRATION";
+                            message: string;
+                            otpExpiresAt?: string;
+                            resendAvailableAt?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                410: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/keep-account": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Keep my account
+         * @description For a login that answered ACCOUNT_DELETION_PENDING: the same body as login. A right password cancels the account deletion, then logs in as usual (a premium device may still need a code).
          */
         post: {
             parameters: {
@@ -4998,8 +5336,10 @@ export interface paths {
                     institutionCode?: string;
                     page?: number;
                     limit?: number;
-                    examType?: "REAL_PAST_QUESTION" | "PRACTICE" | "MIXED" | "ONE_V_ONE_DUEL" | "GROUP_COLLAB" | "DAILY_CHALLENGE";
-                    status?: "IN_PROGRESS" | "COMPLETED" | "ABANDONED";
+                    examType?: "REAL_PAST_QUESTION" | "PRACTICE" | "MIXED" | "ONE_V_ONE_DUEL" | "GROUP_COLLAB" | "DAILY_CHALLENGE" | "BOOKMARK_EXAM" | "STUDY" | "GHOST_RACE";
+                    kind?: "past" | "practice" | "duel" | "challenge" | "vault" | "study";
+                    subject?: string;
+                    status?: "IN_PROGRESS" | "COMPLETED" | "ABANDONED" | "ENDED";
                 };
                 header?: never;
                 path?: never;
@@ -5040,6 +5380,24 @@ export interface paths {
                                     duelSessionCode?: string | null;
                                     /** @description Deprecated: old name, sent with the same value until older clients are gone (duel rename, 2026-11-08). Use duelSessionCode. */
                                     collaborationSessionCode?: string | null;
+                                    /** @description The first try, when this paper is a retake */
+                                    originalExamId?: number | null;
+                                    /** @description One character per question in paper order: 1 right, 0 wrong, - blank */
+                                    marks?: string;
+                                    /** @description Right / total per subject, in the paper subject order */
+                                    subjectScores?: {
+                                        subject: string;
+                                        score: number;
+                                        total: number;
+                                        marks: string;
+                                    }[];
+                                    duel?: {
+                                        opponentName: string | null;
+                                        /** @enum {string|null} */
+                                        result: "W" | "L" | "D" | null;
+                                        myScore: number;
+                                        opponentScore: number | null;
+                                    } | null;
                                 } & {
                                     [key: string]: unknown;
                                 })[];
@@ -5054,7 +5412,23 @@ export interface paths {
                                     averageScore: number;
                                     totalSpEarned: number;
                                     bestScore: number;
+                                    /** Format: date-time */
+                                    firstPaperAt?: string | null;
                                 };
+                                /** @description Papers of each kind, for the Past papers chips */
+                                kindCounts?: {
+                                    past: number;
+                                    practice: number;
+                                    duel: number;
+                                    challenge: number;
+                                    vault: number;
+                                    study: number;
+                                };
+                                /** @description Subjects with papers on this board, most-used first */
+                                subjectCounts?: {
+                                    subject: string;
+                                    count: number;
+                                }[];
                             } & {
                                 [key: string]: unknown;
                             };
@@ -15881,6 +16255,313 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/analytics/signup-sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Where new students heard about StudyBond
+         * @description Counts the answers to the one-time "How did you hear about StudyBond?" card, and how many students behind each answer have paid for premium.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    days?: number;
+                    institutionCode?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            generatedAt: string;
+                            windowDays: number | null;
+                            institutionCode: string | null;
+                            totals: {
+                                /** @description New students who got the card. */
+                                asked: number;
+                                answered: number;
+                                skipped: number;
+                                /** @description Not answered or skipped yet (often not logged in since sign-up). */
+                                waiting: number;
+                                /** @description Students asked who have paid for premium. */
+                                premiumBuyers: number;
+                            };
+                            answers: {
+                                /** @enum {string} */
+                                answer: "TIKTOK" | "YOUTUBE" | "WHATSAPP" | "INSTAGRAM" | "FACEBOOK" | "X" | "GOOGLE" | "FRIEND" | "SCHOOL" | "OTHER";
+                                students: number;
+                                premiumBuyers: number;
+                            }[];
+                            /** @description What students typed after Other, newest first (up to 50). */
+                            otherTexts: {
+                                text: string;
+                                answeredAt: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                410: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/users/{id}/360": {
         parameters: {
             query?: never;
@@ -15957,6 +16638,11 @@ export interface paths {
                                 /** Format: date-time */
                                 bannedAt: string | null;
                                 bannedReason: string | null;
+                                /**
+                                 * Format: date-time
+                                 * @description Set while the student waits for their account to be deleted (7 days after they asked).
+                                 */
+                                deletionScheduledFor: string | null;
                                 aspiringCourse: string | null;
                                 targetScore: number | null;
                                 emailUnsubscribed: boolean;
@@ -17042,6 +17728,11 @@ export interface paths {
                                 role: string;
                                 isBanned: boolean;
                                 isPremium: boolean;
+                                /**
+                                 * Format: date-time
+                                 * @description Set while the student waits for their account to be deleted.
+                                 */
+                                deletionScheduledFor?: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
                                 deviceCount: number;
@@ -26530,7 +27221,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        /** Delete the authenticated user account */
+        /** Ask to delete the account: it is locked and hidden now, and deleted for good after 7 days */
         delete: {
             parameters: {
                 query?: never;
@@ -26559,7 +27250,15 @@ export interface paths {
                                 /** @enum {boolean} */
                                 success: true;
                                 message: string;
-                                /** Format: date-time */
+                                /**
+                                 * Format: date-time
+                                 * @description When the account will really be deleted (7 days after the ask). Logging in before then offers "Keep my account".
+                                 */
+                                scheduledFor: string;
+                                /**
+                                 * Format: date-time
+                                 * @description Old name for scheduledFor, kept for screens built before the grace period.
+                                 */
                                 deletedAt: string;
                             };
                         };
@@ -27378,6 +28077,1131 @@ export interface paths {
         };
         trace?: never;
     };
+    "/api/users/parent-consent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether the student still has to tick the parent or guardian box (the one-time card) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: true;
+                            data: {
+                                /** @description True when the student has not ticked the current sentence yet: show the one-time card. */
+                                needed: boolean;
+                                /** @description The current sentence version. Send it back when the student ticks. */
+                                version: string;
+                                /** @description The sentence the student ticks. */
+                                statement: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                410: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        /** Record that the student ticked the parent or guardian box; 409 PARENT_CONSENT_OUTDATED if the page showed an old sentence */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        version: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: true;
+                            data: {
+                                /** @description True when the student has not ticked the current sentence yet: show the one-time card. */
+                                needed: boolean;
+                                /** @description The current sentence version. Send it back when the student ticks. */
+                                version: string;
+                                /** @description The sentence the student ticks. */
+                                statement: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                410: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/users/signup-source": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether to show the one-time "How did you hear about StudyBond?" card (new students only) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: true;
+                            data: {
+                                /** @description True for a new student who has not answered or skipped "How did you hear about StudyBond?" yet: show the one-time card. */
+                                needed: boolean;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                410: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        /** Save the answer to "How did you hear about StudyBond?", or skip it. The first answer wins. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        answer: "TIKTOK" | "YOUTUBE" | "WHATSAPP" | "INSTAGRAM" | "FACEBOOK" | "X" | "GOOGLE" | "FRIEND" | "SCHOOL" | "OTHER";
+                        otherText?: string | null;
+                    } | {
+                        /** @enum {boolean} */
+                        skip: true;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: true;
+                            data: {
+                                /** @description True for a new student who has not answered or skipped "How did you hear about StudyBond?" yet: show the one-time card. */
+                                needed: boolean;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                410: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/users/avatar": {
         parameters: {
             query?: never;
@@ -28059,6 +29883,7 @@ export interface paths {
                     page?: number;
                     limit?: number;
                     subject?: string;
+                    sort?: "soon" | "new";
                 };
                 header?: never;
                 path?: never;
@@ -28176,6 +30001,15 @@ export interface paths {
                                     limit: number;
                                     total: number;
                                     totalPages: number;
+                                };
+                                summary: {
+                                    subjects: {
+                                        subject: string;
+                                        count: number;
+                                    }[];
+                                    /** @description Saved questions that expire within soonDays */
+                                    goingSoon: number;
+                                    soonDays: number;
                                 };
                                 limits: {
                                     activeBookmarks: number;
@@ -39078,8 +40912,28 @@ export interface paths {
                                     /** Format: date-time */
                                     endedAt: string | null;
                                     participants: {
-                                        userId: number;
+                                        /** @description Null on an old duel once this player deleted their account; fullName is then "A student". */
+                                        userId: number | null;
                                         fullName: string;
+                                        /** @description Null once this player deleted their account: draw a plain silhouette. */
+                                        avatar: {
+                                            v: number;
+                                            /** @enum {string} */
+                                            skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                            /** @enum {string} */
+                                            hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                            /** @enum {string} */
+                                            head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                            /** @enum {string} */
+                                            glasses: "none" | "round" | "square";
+                                            /** @enum {string} */
+                                            top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                            /** @enum {string} */
+                                            bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                            /** @enum {string} */
+                                            frame: "none" | "merit" | "duel" | "streak";
+                                            isDefault: boolean;
+                                        } | null;
                                         /** @enum {string} */
                                         participantState: "JOINED" | "READY" | "DISCONNECTED" | "FINISHED";
                                         /** Format: date-time */
@@ -39703,8 +41557,28 @@ export interface paths {
                                     /** Format: date-time */
                                     endedAt: string | null;
                                     participants: {
-                                        userId: number;
+                                        /** @description Null on an old duel once this player deleted their account; fullName is then "A student". */
+                                        userId: number | null;
                                         fullName: string;
+                                        /** @description Null once this player deleted their account: draw a plain silhouette. */
+                                        avatar: {
+                                            v: number;
+                                            /** @enum {string} */
+                                            skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                            /** @enum {string} */
+                                            hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                            /** @enum {string} */
+                                            head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                            /** @enum {string} */
+                                            glasses: "none" | "round" | "square";
+                                            /** @enum {string} */
+                                            top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                            /** @enum {string} */
+                                            bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                            /** @enum {string} */
+                                            frame: "none" | "merit" | "duel" | "streak";
+                                            isDefault: boolean;
+                                        } | null;
                                         /** @enum {string} */
                                         participantState: "JOINED" | "READY" | "DISCONNECTED" | "FINISHED";
                                         /** Format: date-time */
@@ -40044,8 +41918,28 @@ export interface paths {
                                     /** Format: date-time */
                                     endedAt: string | null;
                                     participants: {
-                                        userId: number;
+                                        /** @description Null on an old duel once this player deleted their account; fullName is then "A student". */
+                                        userId: number | null;
                                         fullName: string;
+                                        /** @description Null once this player deleted their account: draw a plain silhouette. */
+                                        avatar: {
+                                            v: number;
+                                            /** @enum {string} */
+                                            skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                            /** @enum {string} */
+                                            hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                            /** @enum {string} */
+                                            head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                            /** @enum {string} */
+                                            glasses: "none" | "round" | "square";
+                                            /** @enum {string} */
+                                            top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                            /** @enum {string} */
+                                            bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                            /** @enum {string} */
+                                            frame: "none" | "merit" | "duel" | "streak";
+                                            isDefault: boolean;
+                                        } | null;
                                         /** @enum {string} */
                                         participantState: "JOINED" | "READY" | "DISCONNECTED" | "FINISHED";
                                         /** Format: date-time */
@@ -40383,8 +42277,28 @@ export interface paths {
                                     /** Format: date-time */
                                     endedAt: string | null;
                                     participants: {
-                                        userId: number;
+                                        /** @description Null on an old duel once this player deleted their account; fullName is then "A student". */
+                                        userId: number | null;
                                         fullName: string;
+                                        /** @description Null once this player deleted their account: draw a plain silhouette. */
+                                        avatar: {
+                                            v: number;
+                                            /** @enum {string} */
+                                            skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                            /** @enum {string} */
+                                            hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                            /** @enum {string} */
+                                            head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                            /** @enum {string} */
+                                            glasses: "none" | "round" | "square";
+                                            /** @enum {string} */
+                                            top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                            /** @enum {string} */
+                                            bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                            /** @enum {string} */
+                                            frame: "none" | "merit" | "duel" | "streak";
+                                            isDefault: boolean;
+                                        } | null;
                                         /** @enum {string} */
                                         participantState: "JOINED" | "READY" | "DISCONNECTED" | "FINISHED";
                                         /** Format: date-time */
@@ -40747,8 +42661,28 @@ export interface paths {
                                     /** Format: date-time */
                                     endedAt: string | null;
                                     participants: {
-                                        userId: number;
+                                        /** @description Null on an old duel once this player deleted their account; fullName is then "A student". */
+                                        userId: number | null;
                                         fullName: string;
+                                        /** @description Null once this player deleted their account: draw a plain silhouette. */
+                                        avatar: {
+                                            v: number;
+                                            /** @enum {string} */
+                                            skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                            /** @enum {string} */
+                                            hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                            /** @enum {string} */
+                                            head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                            /** @enum {string} */
+                                            glasses: "none" | "round" | "square";
+                                            /** @enum {string} */
+                                            top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                            /** @enum {string} */
+                                            bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                            /** @enum {string} */
+                                            frame: "none" | "merit" | "duel" | "streak";
+                                            isDefault: boolean;
+                                        } | null;
                                         /** @enum {string} */
                                         participantState: "JOINED" | "READY" | "DISCONNECTED" | "FINISHED";
                                         /** Format: date-time */
@@ -41088,8 +43022,28 @@ export interface paths {
                                     /** Format: date-time */
                                     endedAt: string | null;
                                     participants: {
-                                        userId: number;
+                                        /** @description Null on an old duel once this player deleted their account; fullName is then "A student". */
+                                        userId: number | null;
                                         fullName: string;
+                                        /** @description Null once this player deleted their account: draw a plain silhouette. */
+                                        avatar: {
+                                            v: number;
+                                            /** @enum {string} */
+                                            skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                            /** @enum {string} */
+                                            hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                            /** @enum {string} */
+                                            head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                            /** @enum {string} */
+                                            glasses: "none" | "round" | "square";
+                                            /** @enum {string} */
+                                            top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                            /** @enum {string} */
+                                            bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                            /** @enum {string} */
+                                            frame: "none" | "merit" | "duel" | "streak";
+                                            isDefault: boolean;
+                                        } | null;
                                         /** @enum {string} */
                                         participantState: "JOINED" | "READY" | "DISCONNECTED" | "FINISHED";
                                         /** Format: date-time */
@@ -41427,8 +43381,28 @@ export interface paths {
                                     /** Format: date-time */
                                     endedAt: string | null;
                                     participants: {
-                                        userId: number;
+                                        /** @description Null on an old duel once this player deleted their account; fullName is then "A student". */
+                                        userId: number | null;
                                         fullName: string;
+                                        /** @description Null once this player deleted their account: draw a plain silhouette. */
+                                        avatar: {
+                                            v: number;
+                                            /** @enum {string} */
+                                            skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                            /** @enum {string} */
+                                            hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                            /** @enum {string} */
+                                            head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                            /** @enum {string} */
+                                            glasses: "none" | "round" | "square";
+                                            /** @enum {string} */
+                                            top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                            /** @enum {string} */
+                                            bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                            /** @enum {string} */
+                                            frame: "none" | "merit" | "duel" | "streak";
+                                            isDefault: boolean;
+                                        } | null;
                                         /** @enum {string} */
                                         participantState: "JOINED" | "READY" | "DISCONNECTED" | "FINISHED";
                                         /** Format: date-time */
@@ -41776,8 +43750,28 @@ export interface paths {
                                     /** Format: date-time */
                                     endedAt: string | null;
                                     participants: {
-                                        userId: number;
+                                        /** @description Null on an old duel once this player deleted their account; fullName is then "A student". */
+                                        userId: number | null;
                                         fullName: string;
+                                        /** @description Null once this player deleted their account: draw a plain silhouette. */
+                                        avatar: {
+                                            v: number;
+                                            /** @enum {string} */
+                                            skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                            /** @enum {string} */
+                                            hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                            /** @enum {string} */
+                                            head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                            /** @enum {string} */
+                                            glasses: "none" | "round" | "square";
+                                            /** @enum {string} */
+                                            top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                            /** @enum {string} */
+                                            bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                            /** @enum {string} */
+                                            frame: "none" | "merit" | "duel" | "streak";
+                                            isDefault: boolean;
+                                        } | null;
                                         /** @enum {string} */
                                         participantState: "JOINED" | "READY" | "DISCONNECTED" | "FINISHED";
                                         /** Format: date-time */
@@ -42121,8 +44115,28 @@ export interface paths {
                                     /** Format: date-time */
                                     endedAt: string | null;
                                     participants: {
-                                        userId: number;
+                                        /** @description Null on an old duel once this player deleted their account; fullName is then "A student". */
+                                        userId: number | null;
                                         fullName: string;
+                                        /** @description Null once this player deleted their account: draw a plain silhouette. */
+                                        avatar: {
+                                            v: number;
+                                            /** @enum {string} */
+                                            skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                            /** @enum {string} */
+                                            hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                            /** @enum {string} */
+                                            head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                            /** @enum {string} */
+                                            glasses: "none" | "round" | "square";
+                                            /** @enum {string} */
+                                            top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                            /** @enum {string} */
+                                            bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                            /** @enum {string} */
+                                            frame: "none" | "merit" | "duel" | "streak";
+                                            isDefault: boolean;
+                                        } | null;
                                         /** @enum {string} */
                                         participantState: "JOINED" | "READY" | "DISCONNECTED" | "FINISHED";
                                         /** Format: date-time */
@@ -43050,13 +45064,54 @@ export interface paths {
                                         endedAt: string | null;
                                     } | null;
                                     opponentName: string;
+                                    /** @description A student's avatar as part ids. Draw it from avatar-parts.json (bundled in each app). isDefault = the student has not made one yet. */
+                                    opponentAvatar: {
+                                        v: number;
+                                        /** @enum {string} */
+                                        skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                        /** @enum {string} */
+                                        hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                        /** @enum {string} */
+                                        head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                        /** @enum {string} */
+                                        glasses: "none" | "round" | "square";
+                                        /** @enum {string} */
+                                        top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                        /** @enum {string} */
+                                        bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                        /** @enum {string} */
+                                        frame: "none" | "merit" | "duel" | "streak";
+                                        isDefault: boolean;
+                                    };
                                 }[];
                                 recent: {
                                     sessionId: number;
                                     /** @enum {string} */
                                     result: "W" | "L" | "D";
-                                    opponentId: number;
+                                    /** @description Null once the opponent deleted their account; opponentName is then "A student". No rematch then. */
+                                    opponentId: number | null;
                                     opponentName: string;
+                                    /** @description The opponent deleted their account or is waiting for it to be deleted: hide Rematch. */
+                                    opponentGone: boolean;
+                                    /** @description Null when opponentGone: draw a plain silhouette. */
+                                    opponentAvatar: {
+                                        v: number;
+                                        /** @enum {string} */
+                                        skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                        /** @enum {string} */
+                                        hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                        /** @enum {string} */
+                                        head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                        /** @enum {string} */
+                                        glasses: "none" | "round" | "square";
+                                        /** @enum {string} */
+                                        top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                        /** @enum {string} */
+                                        bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                        /** @enum {string} */
+                                        frame: "none" | "merit" | "duel" | "streak";
+                                        isDefault: boolean;
+                                    } | null;
                                     myScore: number;
                                     opponentScore: number;
                                     isTaster: boolean;
@@ -43081,6 +45136,25 @@ export interface paths {
                                         userId: number;
                                         fullName: string;
                                         course: string | null;
+                                        /** @description A student's avatar as part ids. Draw it from avatar-parts.json (bundled in each app). isDefault = the student has not made one yet. */
+                                        avatar: {
+                                            v: number;
+                                            /** @enum {string} */
+                                            skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                            /** @enum {string} */
+                                            hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                            /** @enum {string} */
+                                            head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                            /** @enum {string} */
+                                            glasses: "none" | "round" | "square";
+                                            /** @enum {string} */
+                                            top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                            /** @enum {string} */
+                                            bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                            /** @enum {string} */
+                                            frame: "none" | "merit" | "duel" | "streak";
+                                            isDefault: boolean;
+                                        };
                                     };
                                     headToHead: {
                                         opponentId: number;
@@ -43109,6 +45183,25 @@ export interface paths {
                                         userId: number;
                                         fullName: string;
                                         course: string | null;
+                                        /** @description A student's avatar as part ids. Draw it from avatar-parts.json (bundled in each app). isDefault = the student has not made one yet. */
+                                        avatar: {
+                                            v: number;
+                                            /** @enum {string} */
+                                            skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                            /** @enum {string} */
+                                            hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                            /** @enum {string} */
+                                            head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                            /** @enum {string} */
+                                            glasses: "none" | "round" | "square";
+                                            /** @enum {string} */
+                                            top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                            /** @enum {string} */
+                                            bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                            /** @enum {string} */
+                                            frame: "none" | "merit" | "duel" | "streak";
+                                            isDefault: boolean;
+                                        };
                                     };
                                 }[];
                                 freeDuel: {
@@ -43449,8 +45542,28 @@ export interface paths {
                                     /** Format: date-time */
                                     endedAt: string | null;
                                     participants: {
-                                        userId: number;
+                                        /** @description Null on an old duel once this player deleted their account; fullName is then "A student". */
+                                        userId: number | null;
                                         fullName: string;
+                                        /** @description Null once this player deleted their account: draw a plain silhouette. */
+                                        avatar: {
+                                            v: number;
+                                            /** @enum {string} */
+                                            skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                            /** @enum {string} */
+                                            hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                            /** @enum {string} */
+                                            head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                            /** @enum {string} */
+                                            glasses: "none" | "round" | "square";
+                                            /** @enum {string} */
+                                            top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                            /** @enum {string} */
+                                            bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                            /** @enum {string} */
+                                            frame: "none" | "merit" | "duel" | "streak";
+                                            isDefault: boolean;
+                                        } | null;
                                         /** @enum {string} */
                                         participantState: "JOINED" | "READY" | "DISCONNECTED" | "FINISHED";
                                         /** Format: date-time */
@@ -43764,7 +45877,8 @@ export interface paths {
                             data: {
                                 sessionId: number;
                                 players: {
-                                    userId: number;
+                                    /** @description Null once this player deleted their account; fullName is then "A student". */
+                                    userId: number | null;
                                     fullName: string;
                                     course: string | null;
                                     weeklyRank: number | null;
@@ -44082,8 +46196,28 @@ export interface paths {
                             data: {
                                 sessionId: number;
                                 rival: {
-                                    userId: number;
+                                    /** @description Null once the rival deleted their account. */
+                                    userId: number | null;
                                     fullName: string;
+                                    /** @description Null once the rival deleted their account: draw a plain silhouette. */
+                                    avatar: {
+                                        v: number;
+                                        /** @enum {string} */
+                                        skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                        /** @enum {string} */
+                                        hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                        /** @enum {string} */
+                                        head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                        /** @enum {string} */
+                                        glasses: "none" | "round" | "square";
+                                        /** @enum {string} */
+                                        top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                        /** @enum {string} */
+                                        bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                        /** @enum {string} */
+                                        frame: "none" | "merit" | "duel" | "streak";
+                                        isDefault: boolean;
+                                    } | null;
                                 };
                                 rivalScore: number;
                                 rivalTimeTakenSeconds: number | null;
@@ -44092,7 +46226,7 @@ export interface paths {
                                 locked: boolean;
                                 answers: {
                                     questionId: number;
-                                    /** @description The question's own option letter, whatever order it was shown in. */
+                                    /** @description The rival's answer as the letter the viewer saw that option under. */
                                     userAnswer: string | null;
                                     isCorrect: boolean;
                                     timeSpentSeconds: number;
@@ -44417,8 +46551,28 @@ export interface paths {
                                     /** Format: date-time */
                                     endedAt: string | null;
                                     participants: {
-                                        userId: number;
+                                        /** @description Null on an old duel once this player deleted their account; fullName is then "A student". */
+                                        userId: number | null;
                                         fullName: string;
+                                        /** @description Null once this player deleted their account: draw a plain silhouette. */
+                                        avatar: {
+                                            v: number;
+                                            /** @enum {string} */
+                                            skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                            /** @enum {string} */
+                                            hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                            /** @enum {string} */
+                                            head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                            /** @enum {string} */
+                                            glasses: "none" | "round" | "square";
+                                            /** @enum {string} */
+                                            top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                            /** @enum {string} */
+                                            bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                            /** @enum {string} */
+                                            frame: "none" | "merit" | "duel" | "streak";
+                                            isDefault: boolean;
+                                        } | null;
                                         /** @enum {string} */
                                         participantState: "JOINED" | "READY" | "DISCONNECTED" | "FINISHED";
                                         /** Format: date-time */
@@ -44774,8 +46928,28 @@ export interface paths {
                                     /** Format: date-time */
                                     endedAt: string | null;
                                     participants: {
-                                        userId: number;
+                                        /** @description Null on an old duel once this player deleted their account; fullName is then "A student". */
+                                        userId: number | null;
                                         fullName: string;
+                                        /** @description Null once this player deleted their account: draw a plain silhouette. */
+                                        avatar: {
+                                            v: number;
+                                            /** @enum {string} */
+                                            skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                            /** @enum {string} */
+                                            hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                            /** @enum {string} */
+                                            head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                            /** @enum {string} */
+                                            glasses: "none" | "round" | "square";
+                                            /** @enum {string} */
+                                            top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                            /** @enum {string} */
+                                            bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                            /** @enum {string} */
+                                            frame: "none" | "merit" | "duel" | "streak";
+                                            isDefault: boolean;
+                                        } | null;
                                         /** @enum {string} */
                                         participantState: "JOINED" | "READY" | "DISCONNECTED" | "FINISHED";
                                         /** Format: date-time */
@@ -45099,6 +47273,25 @@ export interface paths {
                                     userId: number;
                                     fullName: string;
                                     course: string | null;
+                                    /** @description A student's avatar as part ids. Draw it from avatar-parts.json (bundled in each app). isDefault = the student has not made one yet. */
+                                    avatar: {
+                                        v: number;
+                                        /** @enum {string} */
+                                        skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                        /** @enum {string} */
+                                        hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                        /** @enum {string} */
+                                        head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                        /** @enum {string} */
+                                        glasses: "none" | "round" | "square";
+                                        /** @enum {string} */
+                                        top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                        /** @enum {string} */
+                                        bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                        /** @enum {string} */
+                                        frame: "none" | "merit" | "duel" | "streak";
+                                        isDefault: boolean;
+                                    };
                                 };
                                 headToHead: {
                                     opponentId: number;
@@ -45431,8 +47624,28 @@ export interface paths {
                                     /** Format: date-time */
                                     endedAt: string | null;
                                     participants: {
-                                        userId: number;
+                                        /** @description Null on an old duel once this player deleted their account; fullName is then "A student". */
+                                        userId: number | null;
                                         fullName: string;
+                                        /** @description Null once this player deleted their account: draw a plain silhouette. */
+                                        avatar: {
+                                            v: number;
+                                            /** @enum {string} */
+                                            skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                            /** @enum {string} */
+                                            hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                            /** @enum {string} */
+                                            head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                            /** @enum {string} */
+                                            glasses: "none" | "round" | "square";
+                                            /** @enum {string} */
+                                            top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                            /** @enum {string} */
+                                            bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                            /** @enum {string} */
+                                            frame: "none" | "merit" | "duel" | "streak";
+                                            isDefault: boolean;
+                                        } | null;
                                         /** @enum {string} */
                                         participantState: "JOINED" | "READY" | "DISCONNECTED" | "FINISHED";
                                         /** Format: date-time */
@@ -46653,7 +48866,7 @@ export interface paths {
                                 spEarned: number;
                                 ghostAnswers: {
                                     questionId: number;
-                                    /** @description The question's own option letter, whatever order it was shown in. */
+                                    /** @description The rival's answer as the letter the viewer saw that option under. */
                                     userAnswer: string | null;
                                     isCorrect: boolean;
                                     timeSpentSeconds: number;
@@ -46967,6 +49180,25 @@ export interface paths {
                                     shortName: string;
                                     course: string | null;
                                     weeklyRank: number | null;
+                                    /** @description Null when the host account is gone: draw a plain silhouette. */
+                                    avatar: {
+                                        v: number;
+                                        /** @enum {string} */
+                                        skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                        /** @enum {string} */
+                                        hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                        /** @enum {string} */
+                                        head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                        /** @enum {string} */
+                                        glasses: "none" | "round" | "square";
+                                        /** @enum {string} */
+                                        top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                        /** @enum {string} */
+                                        bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                        /** @enum {string} */
+                                        frame: "none" | "merit" | "duel" | "streak";
+                                        isDefault: boolean;
+                                    } | null;
                                 };
                             };
                         };
@@ -47838,6 +50070,25 @@ export interface paths {
                                 match: {
                                     subject: string;
                                     opponentFirstName: string;
+                                    /** @description A student's avatar as part ids. Draw it from avatar-parts.json (bundled in each app). isDefault = the student has not made one yet. */
+                                    opponentAvatar: {
+                                        v: number;
+                                        /** @enum {string} */
+                                        skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                        /** @enum {string} */
+                                        hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                        /** @enum {string} */
+                                        head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                        /** @enum {string} */
+                                        glasses: "none" | "round" | "square";
+                                        /** @enum {string} */
+                                        top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                        /** @enum {string} */
+                                        bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                        /** @enum {string} */
+                                        frame: "none" | "merit" | "duel" | "streak";
+                                        isDefault: boolean;
+                                    } | null;
                                     iAmReady: boolean;
                                     opponentReady: boolean;
                                     secondsLeft: number;
@@ -48155,6 +50406,25 @@ export interface paths {
                                 match: {
                                     subject: string;
                                     opponentFirstName: string;
+                                    /** @description A student's avatar as part ids. Draw it from avatar-parts.json (bundled in each app). isDefault = the student has not made one yet. */
+                                    opponentAvatar: {
+                                        v: number;
+                                        /** @enum {string} */
+                                        skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                        /** @enum {string} */
+                                        hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                        /** @enum {string} */
+                                        head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                        /** @enum {string} */
+                                        glasses: "none" | "round" | "square";
+                                        /** @enum {string} */
+                                        top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                        /** @enum {string} */
+                                        bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                        /** @enum {string} */
+                                        frame: "none" | "merit" | "duel" | "streak";
+                                        isDefault: boolean;
+                                    } | null;
                                     iAmReady: boolean;
                                     opponentReady: boolean;
                                     secondsLeft: number;
@@ -48470,6 +50740,25 @@ export interface paths {
                                 match: {
                                     subject: string;
                                     opponentFirstName: string;
+                                    /** @description A student's avatar as part ids. Draw it from avatar-parts.json (bundled in each app). isDefault = the student has not made one yet. */
+                                    opponentAvatar: {
+                                        v: number;
+                                        /** @enum {string} */
+                                        skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                        /** @enum {string} */
+                                        hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                        /** @enum {string} */
+                                        head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                        /** @enum {string} */
+                                        glasses: "none" | "round" | "square";
+                                        /** @enum {string} */
+                                        top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                        /** @enum {string} */
+                                        bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                        /** @enum {string} */
+                                        frame: "none" | "merit" | "duel" | "streak";
+                                        isDefault: boolean;
+                                    } | null;
                                     iAmReady: boolean;
                                     opponentReady: boolean;
                                     secondsLeft: number;
@@ -48776,6 +51065,25 @@ export interface paths {
                                 match: {
                                     subject: string;
                                     opponentFirstName: string;
+                                    /** @description A student's avatar as part ids. Draw it from avatar-parts.json (bundled in each app). isDefault = the student has not made one yet. */
+                                    opponentAvatar: {
+                                        v: number;
+                                        /** @enum {string} */
+                                        skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                        /** @enum {string} */
+                                        hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                        /** @enum {string} */
+                                        head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                        /** @enum {string} */
+                                        glasses: "none" | "round" | "square";
+                                        /** @enum {string} */
+                                        top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                        /** @enum {string} */
+                                        bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                        /** @enum {string} */
+                                        frame: "none" | "merit" | "duel" | "streak";
+                                        isDefault: boolean;
+                                    } | null;
                                     iAmReady: boolean;
                                     opponentReady: boolean;
                                     secondsLeft: number;
@@ -49082,6 +51390,25 @@ export interface paths {
                                 match: {
                                     subject: string;
                                     opponentFirstName: string;
+                                    /** @description A student's avatar as part ids. Draw it from avatar-parts.json (bundled in each app). isDefault = the student has not made one yet. */
+                                    opponentAvatar: {
+                                        v: number;
+                                        /** @enum {string} */
+                                        skin: "tone1" | "tone2" | "tone3" | "tone4" | "tone5" | "tone6" | "tone7";
+                                        /** @enum {string} */
+                                        hair: "lowcut" | "afro" | "braids" | "cornrows" | "bun" | "none";
+                                        /** @enum {string} */
+                                        head: "none" | "hijab" | "fila" | "facecap" | "gele";
+                                        /** @enum {string} */
+                                        glasses: "none" | "round" | "square";
+                                        /** @enum {string} */
+                                        top: "mustard" | "green" | "maroon" | "blue" | "teal" | "purple" | "white" | "black";
+                                        /** @enum {string} */
+                                        bg: "slate" | "plum" | "deepgreen" | "brown" | "grey" | "wine";
+                                        /** @enum {string} */
+                                        frame: "none" | "merit" | "duel" | "streak";
+                                        isDefault: boolean;
+                                    } | null;
                                     iAmReady: boolean;
                                     opponentReady: boolean;
                                     secondsLeft: number;
