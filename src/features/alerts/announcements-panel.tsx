@@ -27,6 +27,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { alertStatusKey } from "./alert-status-panel";
+import { LinkedText } from "./linked-text";
 
 /**
  * Notices for students (canvas board 7). A notice lands in the inbox as a
@@ -403,7 +404,10 @@ export function AnnouncementsPanel() {
                       </Badge>
                     ) : null}
                   </div>
-                  <p className="mt-1.5 whitespace-pre-line text-[length:var(--sb-text-sm)] leading-relaxed text-[var(--sb-text-secondary)]">{announcement.body}</p>
+                  <LinkedText
+                    text={announcement.body}
+                    className="mt-1.5 whitespace-pre-line text-[length:var(--sb-text-sm)] leading-relaxed text-[var(--sb-text-secondary)] wrap-anywhere"
+                  />
 
                   <div className="mt-3 grid gap-2 sm:grid-cols-2">
                     <Meta label="Who sees it" value={`${AUDIENCE_OPTIONS.find((option) => option.value === announcement.targetAudience)?.label ?? announcement.targetAudience}${announcement.verifiedOnly ? " · verified" : ""}`} />
