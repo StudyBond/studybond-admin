@@ -5,6 +5,7 @@ import {
   Building2,
   CalendarDays,
   ChartNoAxesCombined,
+  Clapperboard,
   ClipboardCheck,
   FileWarning,
   Gift,
@@ -124,6 +125,12 @@ export const adminNavigation: AdminNavGroup[] = [
         label: "Pictures",
         icon: Images,
         description: "Pictures that questions and explanations still need",
+      },
+      {
+        href: "/videos",
+        label: "Videos",
+        icon: Clapperboard,
+        description: "Our YouTube videos and the questions they explain",
       },
       {
         href: "/words",
