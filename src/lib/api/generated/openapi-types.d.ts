@@ -3391,6 +3391,7 @@ export interface paths {
                         /** @enum {string} */
                         examType?: "REAL_PAST_QUESTION" | "PRACTICE" | "MIXED" | "DAILY_CHALLENGE";
                         subjects: string[];
+                        includeSetBook?: boolean;
                     };
                 };
             };
@@ -3436,6 +3437,8 @@ export interface paths {
                                     parentQuestionImageUrl: string | null;
                                     subject: string;
                                     topic: string | null;
+                                    /** @description Written by StudyBond (set-book practice), not a real past question. Show a small label. */
+                                    isStudyBondQuestion: boolean;
                                     /** @description Phone app only: ready-made drawings of this question's texts, and its pictures as light copies */
                                     drawn?: {
                                         format: number;
@@ -3858,6 +3861,8 @@ export interface paths {
                                     parentQuestionImageUrl: string | null;
                                     subject: string;
                                     topic: string | null;
+                                    /** @description Written by StudyBond (set-book practice), not a real past question. Show a small label. */
+                                    isStudyBondQuestion: boolean;
                                     /** @description Phone app only: ready-made drawings of this question's texts, and its pictures as light copies */
                                     drawn?: {
                                         format: number;
@@ -4484,6 +4489,304 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/exams/set-book": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Set book for papers served in printed order
+         * @description For each subject served in paper order (JAMB English): the current set book, how many questions it has, and whether the "Include set-book questions" tickbox should show. includeSetBook is the student's last answer on this board.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    institutionCode?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: true;
+                            data: {
+                                /** @description The student's last answer on this board. Starts true. */
+                                includeSetBook: boolean;
+                                subjects: {
+                                    subject: string;
+                                    /** @description The board's current set book, or null when none is set. */
+                                    title: string | null;
+                                    questionCount: number;
+                                    /** @description Enough questions to serve the set-book section. Show the tickbox only when true. */
+                                    available: boolean;
+                                    /** @description Some of these questions were written by StudyBond (no real past questions yet). */
+                                    studyBondWritten: boolean;
+                                }[];
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                410: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/exams/{examId}/submit": {
         parameters: {
             query?: never;
@@ -4570,6 +4873,8 @@ export interface paths {
                                     parentQuestionImageUrl: string | null;
                                     subject: string;
                                     topic: string | null;
+                                    /** @description Written by StudyBond (set-book practice), not a real past question. Show a small label. */
+                                    isStudyBondQuestion: boolean;
                                     /** @description Phone app only: ready-made drawings of this question's texts, and its pictures as light copies */
                                     drawn?: {
                                         format: number;
@@ -4983,6 +5288,8 @@ export interface paths {
                                     parentQuestionImageUrl: string | null;
                                     subject: string;
                                     topic: string | null;
+                                    /** @description Written by StudyBond (set-book practice), not a real past question. Show a small label. */
+                                    isStudyBondQuestion: boolean;
                                     /** @description Phone app only: ready-made drawings of this question's texts, and its pictures as light copies */
                                     drawn?: {
                                         format: number;
@@ -5754,6 +6061,8 @@ export interface paths {
                                     parentQuestionImageUrl: string | null;
                                     subject: string;
                                     topic: string | null;
+                                    /** @description Written by StudyBond (set-book practice), not a real past question. Show a small label. */
+                                    isStudyBondQuestion: boolean;
                                     /** @description Phone app only: ready-made drawings of this question's texts, and its pictures as light copies */
                                     drawn?: {
                                         format: number;
@@ -6173,6 +6482,8 @@ export interface paths {
                                     parentQuestionImageUrl: string | null;
                                     subject: string;
                                     topic: string | null;
+                                    /** @description Written by StudyBond (set-book practice), not a real past question. Show a small label. */
+                                    isStudyBondQuestion: boolean;
                                     /** @description Phone app only: ready-made drawings of this question's texts, and its pictures as light copies */
                                     drawn?: {
                                         format: number;
@@ -6890,6 +7201,8 @@ export interface paths {
                                             parentQuestionImageUrl: string | null;
                                             subject: string;
                                             topic: string | null;
+                                            /** @description Written by StudyBond (set-book practice), not a real past question. Show a small label. */
+                                            isStudyBondQuestion: boolean;
                                             /** @description Phone app only: ready-made drawings of this question's texts, and its pictures as light copies */
                                             drawn?: {
                                                 format: number;
@@ -24421,6 +24734,634 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/institutions/{id}/set-book": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Set book and paper check
+         * @description For each subject served in printed paper order (JAMB English): the current set book, every book named on its Reading Text questions, and the live pool counted per paper section.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            institution: {
+                                id: number;
+                                code: string;
+                                name: string;
+                            };
+                            subjects: {
+                                subjectId: number;
+                                subject: string;
+                                setBookTitle: string | null;
+                                setBookPublished: number;
+                                setBookMinimum: number;
+                                setBookCounts: number[];
+                                books: {
+                                    title: string;
+                                    published: number;
+                                    notPublished: number;
+                                    real: number;
+                                    studyBond: number;
+                                }[];
+                                paper: {
+                                    livePool: number;
+                                    sections: {
+                                        section: string;
+                                        needed: number;
+                                        questions: number;
+                                        passages: number | null;
+                                    }[];
+                                };
+                                unplaced: {
+                                    id: number;
+                                    firstLine: string;
+                                }[];
+                                unplacedCount: number;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                410: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+        /**
+         * Set the board's set book
+         * @description Only questions on this book enter a paper. Null clears it, and grammar takes the set-book places. Sensitive superadmin action.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: {
+                    "idempotency-key"?: string;
+                    "x-admin-step-up-token"?: string;
+                };
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        subjectId: number;
+                        title: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            institution: {
+                                id: number;
+                                code: string;
+                                name: string;
+                            };
+                            subjects: {
+                                subjectId: number;
+                                subject: string;
+                                setBookTitle: string | null;
+                                setBookPublished: number;
+                                setBookMinimum: number;
+                                setBookCounts: number[];
+                                books: {
+                                    title: string;
+                                    published: number;
+                                    notPublished: number;
+                                    real: number;
+                                    studyBond: number;
+                                }[];
+                                paper: {
+                                    livePool: number;
+                                    sections: {
+                                        section: string;
+                                        needed: number;
+                                        questions: number;
+                                        passages: number | null;
+                                    }[];
+                                };
+                                unplaced: {
+                                    id: number;
+                                    firstLine: string;
+                                }[];
+                                unplacedCount: number;
+                            }[];
+                            success: boolean;
+                            message: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                410: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            success: false;
+                            error: {
+                                message: string;
+                                statusCode: number;
+                                code: string;
+                                hint?: string;
+                                details?: unknown;
+                                stack?: string;
+                            };
+                            requestId: string;
+                            correlationId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/subjects": {
         parameters: {
             query?: never;
@@ -40874,6 +41815,7 @@ export interface paths {
                         customName?: string;
                         durationSeconds?: number;
                         isTaster?: boolean;
+                        includeSetBook?: boolean;
                     };
                 };
             };
@@ -40949,6 +41891,8 @@ export interface paths {
                                     /** @enum {string} */
                                     kind: "ROOM" | "MATCHED" | "CHALLENGE";
                                     isTaster: boolean;
+                                    /** @description The host ticked "Include set-book questions" (JAMB English). */
+                                    includeSetBook: boolean;
                                     /** @description Winner 1.5x SP, loser normal SP, draw 1.5x each. False on duels from before 2026-11-08. */
                                     winnerTakesBonus: boolean;
                                     /** Format: date-time */
@@ -41594,6 +42538,8 @@ export interface paths {
                                     /** @enum {string} */
                                     kind: "ROOM" | "MATCHED" | "CHALLENGE";
                                     isTaster: boolean;
+                                    /** @description The host ticked "Include set-book questions" (JAMB English). */
+                                    includeSetBook: boolean;
                                     /** @description Winner 1.5x SP, loser normal SP, draw 1.5x each. False on duels from before 2026-11-08. */
                                     winnerTakesBonus: boolean;
                                     /** Format: date-time */
@@ -41955,6 +42901,8 @@ export interface paths {
                                     /** @enum {string} */
                                     kind: "ROOM" | "MATCHED" | "CHALLENGE";
                                     isTaster: boolean;
+                                    /** @description The host ticked "Include set-book questions" (JAMB English). */
+                                    includeSetBook: boolean;
                                     /** @description Winner 1.5x SP, loser normal SP, draw 1.5x each. False on duels from before 2026-11-08. */
                                     winnerTakesBonus: boolean;
                                     /** Format: date-time */
@@ -42314,6 +43262,8 @@ export interface paths {
                                     /** @enum {string} */
                                     kind: "ROOM" | "MATCHED" | "CHALLENGE";
                                     isTaster: boolean;
+                                    /** @description The host ticked "Include set-book questions" (JAMB English). */
+                                    includeSetBook: boolean;
                                     /** @description Winner 1.5x SP, loser normal SP, draw 1.5x each. False on duels from before 2026-11-08. */
                                     winnerTakesBonus: boolean;
                                     /** Format: date-time */
@@ -42343,6 +43293,8 @@ export interface paths {
                                     parentQuestionImageUrl: string | null;
                                     subject: string;
                                     topic: string | null;
+                                    /** @description Written by StudyBond (set-book practice), not a real past question. */
+                                    isStudyBondQuestion: boolean;
                                 }[];
                                 examAssignments: {
                                     userId: number;
@@ -42698,6 +43650,8 @@ export interface paths {
                                     /** @enum {string} */
                                     kind: "ROOM" | "MATCHED" | "CHALLENGE";
                                     isTaster: boolean;
+                                    /** @description The host ticked "Include set-book questions" (JAMB English). */
+                                    includeSetBook: boolean;
                                     /** @description Winner 1.5x SP, loser normal SP, draw 1.5x each. False on duels from before 2026-11-08. */
                                     winnerTakesBonus: boolean;
                                     /** Format: date-time */
@@ -43059,6 +44013,8 @@ export interface paths {
                                     /** @enum {string} */
                                     kind: "ROOM" | "MATCHED" | "CHALLENGE";
                                     isTaster: boolean;
+                                    /** @description The host ticked "Include set-book questions" (JAMB English). */
+                                    includeSetBook: boolean;
                                     /** @description Winner 1.5x SP, loser normal SP, draw 1.5x each. False on duels from before 2026-11-08. */
                                     winnerTakesBonus: boolean;
                                     /** Format: date-time */
@@ -43418,6 +44374,8 @@ export interface paths {
                                     /** @enum {string} */
                                     kind: "ROOM" | "MATCHED" | "CHALLENGE";
                                     isTaster: boolean;
+                                    /** @description The host ticked "Include set-book questions" (JAMB English). */
+                                    includeSetBook: boolean;
                                     /** @description Winner 1.5x SP, loser normal SP, draw 1.5x each. False on duels from before 2026-11-08. */
                                     winnerTakesBonus: boolean;
                                     /** Format: date-time */
@@ -43787,6 +44745,8 @@ export interface paths {
                                     /** @enum {string} */
                                     kind: "ROOM" | "MATCHED" | "CHALLENGE";
                                     isTaster: boolean;
+                                    /** @description The host ticked "Include set-book questions" (JAMB English). */
+                                    includeSetBook: boolean;
                                     /** @description Winner 1.5x SP, loser normal SP, draw 1.5x each. False on duels from before 2026-11-08. */
                                     winnerTakesBonus: boolean;
                                     /** Format: date-time */
@@ -44152,6 +45112,8 @@ export interface paths {
                                     /** @enum {string} */
                                     kind: "ROOM" | "MATCHED" | "CHALLENGE";
                                     isTaster: boolean;
+                                    /** @description The host ticked "Include set-book questions" (JAMB English). */
+                                    includeSetBook: boolean;
                                     /** @description Winner 1.5x SP, loser normal SP, draw 1.5x each. False on duels from before 2026-11-08. */
                                     winnerTakesBonus: boolean;
                                     /** Format: date-time */
@@ -45579,6 +46541,8 @@ export interface paths {
                                     /** @enum {string} */
                                     kind: "ROOM" | "MATCHED" | "CHALLENGE";
                                     isTaster: boolean;
+                                    /** @description The host ticked "Include set-book questions" (JAMB English). */
+                                    includeSetBook: boolean;
                                     /** @description Winner 1.5x SP, loser normal SP, draw 1.5x each. False on duels from before 2026-11-08. */
                                     winnerTakesBonus: boolean;
                                     /** Format: date-time */
@@ -46588,6 +47552,8 @@ export interface paths {
                                     /** @enum {string} */
                                     kind: "ROOM" | "MATCHED" | "CHALLENGE";
                                     isTaster: boolean;
+                                    /** @description The host ticked "Include set-book questions" (JAMB English). */
+                                    includeSetBook: boolean;
                                     /** @description Winner 1.5x SP, loser normal SP, draw 1.5x each. False on duels from before 2026-11-08. */
                                     winnerTakesBonus: boolean;
                                     /** Format: date-time */
@@ -46889,6 +47855,7 @@ export interface paths {
                         customName?: string;
                         durationSeconds?: number;
                         isTaster?: boolean;
+                        includeSetBook?: boolean;
                         challengedUserId: number;
                     };
                 };
@@ -46965,6 +47932,8 @@ export interface paths {
                                     /** @enum {string} */
                                     kind: "ROOM" | "MATCHED" | "CHALLENGE";
                                     isTaster: boolean;
+                                    /** @description The host ticked "Include set-book questions" (JAMB English). */
+                                    includeSetBook: boolean;
                                     /** @description Winner 1.5x SP, loser normal SP, draw 1.5x each. False on duels from before 2026-11-08. */
                                     winnerTakesBonus: boolean;
                                     /** Format: date-time */
@@ -47661,6 +48630,8 @@ export interface paths {
                                     /** @enum {string} */
                                     kind: "ROOM" | "MATCHED" | "CHALLENGE";
                                     isTaster: boolean;
+                                    /** @description The host ticked "Include set-book questions" (JAMB English). */
+                                    includeSetBook: boolean;
                                     /** @description Winner 1.5x SP, loser normal SP, draw 1.5x each. False on duels from before 2026-11-08. */
                                     winnerTakesBonus: boolean;
                                     /** Format: date-time */
@@ -56486,7 +57457,7 @@ export interface paths {
         };
         /**
          * Get subscription status
-         * @description Get the current premium subscription status for the signed-in user.
+         * @description Get the current premium subscription status for the signed-in user, and their premium on every board they can see (boards[], for the board switcher).
          */
         get: {
             parameters: {
@@ -56507,6 +57478,7 @@ export interface paths {
                             /** @enum {boolean} */
                             success: true;
                             data: {
+                                /** @description Premium on any board (account level). For one board, read boards[].isPremium. */
                                 isPremium: boolean;
                                 planType: string;
                                 priceNaira: number;
@@ -56526,6 +57498,25 @@ export interface paths {
                                     daysRemaining: number;
                                     lastPaymentReference: string | null;
                                 } | null;
+                                /** @description Every board the student can see, with their premium on each: open boards first, then coming soon, each A to Z. */
+                                boards: {
+                                    code: string;
+                                    name: string;
+                                    /**
+                                     * @description OPEN can be picked; COMING_SOON is shown greyed. HIDDEN only appears for the board the student is already on.
+                                     * @enum {string}
+                                     */
+                                    status: "OPEN" | "COMING_SOON" | "HIDDEN";
+                                    /** @description The board the student is on now. */
+                                    isCurrent: boolean;
+                                    /** @description Premium on this board right now. */
+                                    isPremium: boolean;
+                                    /**
+                                     * Format: date-time
+                                     * @description When premium on this board runs out (back-to-back plans and grants joined up). Null without premium here.
+                                     */
+                                    premiumEndsAt: string | null;
+                                }[];
                             };
                         };
                     };
@@ -59240,6 +60231,11 @@ export interface paths {
                                     slug: string;
                                 };
                                 changed: boolean;
+                                /** @description The student's target score and course on the board they are now on. Both are kept per board: null on a board they have not set them for yet, so the app can ask once (added 2026-12-10). */
+                                goal: {
+                                    aspiringCourse: string | null;
+                                    targetScore: number | null;
+                                };
                             };
                         };
                     };

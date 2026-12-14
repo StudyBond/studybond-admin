@@ -60,6 +60,50 @@ export type AdminInstitutionMutationResponse = {
   warnings: string[];
 };
 
+/** One book named on a subject's "Reading Text" questions. */
+export type AdminSetBookBook = {
+  title: string;
+  published: number;
+  notPublished: number;
+  real: number;
+  studyBond: number;
+};
+
+export type AdminPaperSection = {
+  section: string;
+  /** Questions one paper takes from this section (the set book at its largest). */
+  needed: number;
+  /** Live questions in the pool for this section. */
+  questions: number;
+  /** Passages, for the passage sections; null elsewhere. */
+  passages: number | null;
+};
+
+/** A subject this board serves in printed paper order (JAMB English). */
+export type AdminSetBookSubject = {
+  subjectId: number;
+  subject: string;
+  setBookTitle: string | null;
+  setBookPublished: number;
+  /** Below this many published questions the set book is left out of papers. */
+  setBookMinimum: number;
+  setBookCounts: number[];
+  books: AdminSetBookBook[];
+  paper: { livePool: number; sections: AdminPaperSection[] };
+  unplaced: Array<{ id: number; firstLine: string }>;
+  unplacedCount: number;
+};
+
+export type AdminSetBookResponse = {
+  institution: { id: number; code: string; name: string };
+  subjects: AdminSetBookSubject[];
+};
+
+export type AdminSetBookMutationResponse = AdminSetBookResponse & {
+  success: boolean;
+  message: string;
+};
+
 type SensitiveHeadersOptions = {
   stepUpToken?: string | null;
   idempotencyKey?: string;
@@ -132,6 +176,27 @@ export const adminInstitutionsApi = {
   ) {
     return apiClient<AdminInstitutionSubjectsMutationResponse>(
       `/api/admin/institutions/${institutionId}/subjects`,
+      {
+        method: "PUT",
+        body: JSON.stringify(payload),
+        headers: buildSensitiveHeaders(headers),
+      },
+    );
+  },
+
+  getSetBook(institutionId: number) {
+    return apiClient<AdminSetBookResponse>(
+      `/api/admin/institutions/${institutionId}/set-book`,
+    );
+  },
+
+  setSetBook(
+    institutionId: number,
+    payload: { subjectId: number; title: string | null },
+    headers?: SensitiveHeadersOptions,
+  ) {
+    return apiClient<AdminSetBookMutationResponse>(
+      `/api/admin/institutions/${institutionId}/set-book`,
       {
         method: "PUT",
         body: JSON.stringify(payload),

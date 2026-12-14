@@ -13,6 +13,7 @@ import { PremiumPriceControl } from "@/features/institutions/components/premium-
 import { ExamDateControl, WhatsAppLinksControl } from "@/features/institutions/components/board-extras";
 import { ExamRulesForm } from "@/features/institutions/components/exam-rules-form";
 import { InstitutionSubjectsEditor } from "@/features/institutions/components/institution-subjects-editor";
+import { SetBookControl } from "@/features/institutions/components/set-book-control";
 import {
   useAdminInstitution,
   useAdminSubjectCatalogue,
@@ -218,6 +219,14 @@ export default function InstitutionDetailPage() {
         disabledReason={disabledReason}
         isSaving={subjectsMutation.isPending}
         onSave={(payload) => subjectsMutation.mutate(payload)}
+      />
+
+      {/* Only for subjects served in paper order (JAMB English); renders nothing elsewhere. */}
+      <SetBookControl
+        institutionId={institutionId}
+        canEdit={canEdit}
+        disabledReason={disabledReason}
+        stepUpToken={stepUp?.stepUpToken ?? null}
       />
     </div>
   );
