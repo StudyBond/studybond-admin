@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Satoshi is downloaded at build time (scripts/fetch-satoshi.js). Its licence
+# forbids putting the files in a public repository.
+/public/fonts/

@@ -13,6 +13,7 @@ import {
   LayoutDashboard,
   LibraryBig,
   Megaphone,
+  NotebookText,
   ListFilter,
   ScrollText,
   Settings,
@@ -124,6 +125,12 @@ export const adminNavigation: AdminNavGroup[] = [
         label: "Pictures",
         icon: Images,
         description: "Pictures that questions and explanations still need",
+      },
+      {
+        href: "/notes",
+        label: "Study notes",
+        icon: NotebookText,
+        description: "Read, fix and check the notes students study from",
       },
       {
         href: "/words",

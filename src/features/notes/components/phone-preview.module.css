@@ -1,0 +1,57 @@
+/* The phone the note is shown in, with the students' colours and fonts.
+   The colours are the .sb-ui ones in studybond-web's globals.css. */
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-VariableItalic.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+.phone {
+  overflow: hidden;
+  border: 1px solid var(--sb-border-hover);
+  border-radius: 28px;
+  background: #09090b;
+}
+
+.page {
+  height: 748px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.tokens {
+  --ui-head: var(--font-outfit), system-ui, sans-serif;
+  --ui-body: "Satoshi", system-ui, sans-serif;
+  --ui-num: var(--font-outfit), system-ui, sans-serif;
+  --ui-sheet: #131316;
+  --ui-hover: #222228;
+  --ui-ink: #fafafa;
+  --ui-ink-2: #a1a1aa;
+  --ui-ink-3: #848486;
+  --ui-rule: rgba(255, 255, 255, 0.08);
+  --ui-rule-soft: rgba(255, 255, 255, 0.06);
+  --ui-mark: #e09040;
+  --ui-mark-hover: #e8a058;
+  --ui-mark-ink: #f5c890;
+  --ui-mark-soft: rgba(224, 144, 64, 0.12);
+  --ui-on-mark: #0a0a0a;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+.tokens h1,
+.tokens h2,
+.tokens h3 {
+  letter-spacing: -0.01em;
+}
