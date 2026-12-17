@@ -24,25 +24,20 @@
 .tiny { font-size: calc(13px * var(--ts)); }
 
 /* top bar */
-.topbar { display: flex; align-items: center; justify-content: space-between; margin: 0 -8px; }
+.topbar { display: flex; align-items: center; gap: 4px; margin: 0 -8px; }
 .icon {
-  display: flex; align-items: center; justify-content: center;
+  display: flex; align-items: center; justify-content: center; flex: none;
   width: 44px; height: 44px; border-radius: 12px; color: #d4d4d8;
 }
 .icon:hover { background: var(--ui-hover); }
-.crumb { font-size: 14px; color: var(--ui-ink-2); text-align: center; }
+.crumb { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: var(--ui-ink-2); }
 
-/* Scroll / Cards switch */
-.seg {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-top: 8px;
-  border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--ui-rule);
+/* Switches between cards and one long page; names the one it goes to */
+.viewBtn {
+  display: flex; align-items: center; gap: 6px; flex: none; min-height: 44px; padding: 0 10px;
+  border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--ui-ink-2);
 }
-.segBtn {
-  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px;
-  border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--ui-ink-2);
-}
-.segBtn:hover { color: var(--ui-ink); }
-.segOn { background: var(--ui-hover); color: var(--ui-ink); }
+.viewBtn:hover { background: var(--ui-hover); color: var(--ui-ink); }
 
 .card {
   background: var(--ui-sheet);
@@ -136,8 +131,10 @@
 @keyframes swing { from { transform: scaleY(1); } to { transform: scaleY(-1); } }
 .swing { animation: swing 1.3s ease-in-out infinite alternate; }
 
-/* cards view */
-.deck { display: flex; flex-direction: column; gap: 12px; height: calc(100dvh - 72px); min-height: 560px; max-height: 920px; padding-bottom: 12px; }
+/* cards view. On a phone the note has the whole screen: 64px for the bar
+   above, then the deck, so Next is always in view and the page never scrolls. */
+.rootCards { padding-bottom: 0; }
+.deck { display: flex; flex-direction: column; gap: 12px; height: calc(100dvh - 72px); min-height: 480px; max-height: 920px; padding-bottom: 12px; }
 .pg { display: flex; gap: 3px; }
 .pg i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); transition: background 0.3s ease; }
 .pg i.pgOn { background: var(--ui-mark); }
@@ -225,6 +222,8 @@
 
 @media (min-width: 768px) {
   .root { padding-top: 24px; }
+  /* beside the laptop sidebar, the page has its own space above and below */
+  .deck { height: calc(100dvh - 148px); }
   .spk { right: max(0px, calc(50vw - 380px)); }
 }
 
