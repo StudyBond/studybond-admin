@@ -107,7 +107,7 @@ export function QuestionsTab({
       <dl className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
         {ORDER.filter((state) => count(state) > 0).map((state) => (
           <div key={state} className="flex items-baseline gap-2 text-[length:var(--sb-text-sm)]">
-            <dt className="sb-nums shrink-0 font-medium text-[var(--sb-text)]">{count(state)} {QUESTION_STATE[state].label.toLowerCase()}.</dt>
+            <dt className="sb-nums shrink-0 font-medium text-[var(--sb-text)]">{count(state)} {QUESTION_STATE[state].counted}.</dt>
             <dd className="text-[var(--sb-text-tertiary)]">{QUESTION_STATE[state].help}</dd>
           </div>
         ))}
@@ -227,7 +227,7 @@ export function HistoryTab({
           : "Bringing back an older copy is saved as a new edit, so nothing here is lost."}
       </p>
       <ol className="divide-y divide-[var(--sb-border)] border-t border-[var(--sb-border)]">
-        {detail.revisions.map((revision) => (
+        {detail.revisions.map((revision, i) => (
           <li key={revision.id} className="space-y-2 py-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -235,7 +235,7 @@ export function HistoryTab({
                 <p className="text-[length:var(--sb-text-xs)] text-[var(--sb-text-tertiary)]">{revision.by} · {formatWhen(revision.at)}</p>
               </div>
               {revision.isCurrent ? (
-                <Badge tone="info">This copy</Badge>
+                <Badge tone={i === 0 ? "info" : "neutral"}>{i === 0 ? "This copy" : "Same as this copy"}</Badge>
               ) : (
                 <ConfirmButton size="sm" variant="secondary" confirmLabel="Yes, bring it back" disabled={isSaving || isDirty} onConfirm={() => onRestore(revision.id)}>
                   Bring back

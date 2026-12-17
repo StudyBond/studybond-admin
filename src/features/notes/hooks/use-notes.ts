@@ -1,6 +1,7 @@
 "use client";
 
 import { adminNotesApi, type NoteDetail } from "@/lib/api/admin-notes";
+import { ApiError } from "@/lib/api/errors";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 const LIST = ["admin", "study-notes", "list"] as const;
@@ -27,6 +28,12 @@ export function useNoteAction<T>(id: number, action: (input: T) => Promise<NoteD
     onSuccess: (detail) => {
       queryClient.setQueryData(one(id), detail);
       void queryClient.invalidateQueries({ queryKey: LIST });
+    },
+    onError: (error) => {
+      /* Someone else saved first: fetch their copy, so the page can say so. */
+      if (error instanceof ApiError && error.code === "STUDY_NOTE_CHANGED") {
+        void queryClient.invalidateQueries({ queryKey: one(id) });
+      }
     },
   });
 }

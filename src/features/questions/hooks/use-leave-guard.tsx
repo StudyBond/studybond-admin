@@ -33,7 +33,7 @@ type PendingAction = {
  * while the question is waiting for an answer. `dialog` is rendered once by
  * the page.
  */
-export function useLeaveGuard(draftRef: RefObject<UnsavedDraft | null>) {
+export function useLeaveGuard(draftRef: RefObject<UnsavedDraft | null>, what = "question") {
   const router = useRouter();
   const [pending, setPending] = useState<PendingAction | null>(null);
   const [saving, setSaving] = useState(false);
@@ -128,6 +128,7 @@ export function useLeaveGuard(draftRef: RefObject<UnsavedDraft | null>) {
   const dialog = (
     <UnsavedChangesDialog
       open={pending !== null}
+      what={what}
       isSaving={saving}
       onSave={() => void saveAndLeave()}
       onLeave={leaveWithoutSaving}

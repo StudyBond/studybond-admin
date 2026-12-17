@@ -113,7 +113,7 @@ export function NoteWorkspace({ detail }: { detail: NoteDetail }) {
   useEffect(() => {
     draftRef.current = { isDirty: () => isDirty, save };
   });
-  const { dialog } = useLeaveGuard(draftRef);
+  const { dialog } = useLeaveGuard(draftRef, "note");
 
   function openQuestions(of: string) {
     setQuestionsOf(of);
@@ -231,7 +231,8 @@ export function NoteWorkspace({ detail }: { detail: NoteDetail }) {
 
       <div className="grid gap-8 xl:grid-cols-[392px_minmax(0,1fr)]">
         <section aria-label="Preview" className={cn("min-w-0", tab !== "preview" && "hidden xl:block")}>
-          <div className="space-y-3 xl:sticky xl:top-20">
+          {/* Taller than most laptop screens: it sticks by its lower edge there, so the whole phone can be reached. */}
+          <div className="space-y-3 xl:sticky xl:top-[min(5rem,calc(100dvh-59.25rem))]">
             <FilterChips
               className="justify-center"
               options={[{ value: "cards", label: "Cards" }, { value: "scroll", label: "Scroll" }]}
@@ -294,7 +295,7 @@ export function NoteWorkspace({ detail }: { detail: NoteDetail }) {
       </div>
 
       {isDirty ? (
-        <div className="sticky bottom-[calc(var(--sb-bottom-nav-height)+8px)] z-20 flex items-center justify-between gap-3 rounded-[var(--sb-radius-lg)] border border-[var(--sb-border-hover)] bg-[var(--sb-surface-3)] px-4 py-3 shadow-[var(--sb-shadow-lg)] lg:bottom-4">
+        <div className="sticky bottom-[calc(var(--sb-bottom-nav-height)+8px)] z-20 flex items-center justify-between gap-3 rounded-[var(--sb-radius-lg)] border border-[var(--sb-border-hover)] bg-[var(--sb-surface-3)] px-4 py-3 shadow-[var(--sb-shadow-lg)] lg:bottom-4 xl:ml-[424px]">
           <p className="text-[length:var(--sb-text-sm)] text-[var(--sb-text)]">You have changes that are not saved.</p>
           <div className="flex gap-2">
             <ConfirmButton size="sm" variant="secondary" confirmLabel="Yes, undo" disabled={edit.isPending} onConfirm={() => setDraft(base.draft)}>Undo all</ConfirmButton>

@@ -19,11 +19,11 @@ export const STAGE: Record<NoteStage, { label: string; tone: BadgeTone }> = {
   live: { label: "Live", tone: "success" },
 };
 
-export const QUESTION_STATE: Record<NoteQuestionState, { label: string; tone: BadgeTone; help: string }> = {
-  READY: { label: "Published", tone: "success", help: "Students can practise it." },
-  NOT_PUBLISHED: { label: "Not published", tone: "warning", help: "It is in the bank. Publish it to let students practise it." },
-  NOT_FOUND: { label: "Not found", tone: "danger", help: "Its year is in the bank, but no question there clearly matches." },
-  NO_YEAR: { label: "Year not in the bank", tone: "neutral", help: "Students see it as text until that year is uploaded." },
+export const QUESTION_STATE: Record<NoteQuestionState, { label: string; counted: string; tone: BadgeTone; help: string }> = {
+  READY: { label: "Published", counted: "published", tone: "success", help: "Students can practise them." },
+  NOT_PUBLISHED: { label: "Not published", counted: "not published", tone: "warning", help: "In the bank. Publish them to let students practise them." },
+  NOT_FOUND: { label: "Not found", counted: "not found", tone: "danger", help: "Their years are in the bank, but no question there clearly matches." },
+  NO_YEAR: { label: "Year not in the bank", counted: "from years not in the bank", tone: "neutral", help: "Students see these as text until the year is uploaded." },
 };
 
 export const REVISION_LABEL: Record<NoteRevision["kind"], string> = {

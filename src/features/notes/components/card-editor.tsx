@@ -34,7 +34,7 @@ type Props = {
 };
 
 function rowsFor(text: string): number {
-  return Math.min(10, Math.max(2, Math.ceil(text.length / 64) + (text.match(/\n/g)?.length ?? 0)));
+  return Math.min(10, Math.max(1, Math.ceil(text.length / 64) + (text.match(/\n/g)?.length ?? 0)));
 }
 
 function LinesField({ field, value, onChange }: { field: EditField; value: string[]; onChange: (value: string[] | undefined) => void }) {
@@ -154,7 +154,7 @@ function CheckEditor({ draft, questions, onChange }: Pick<Props, "draft" | "ques
               onChange={(event) => onChange(withValue(draft, [...at(i), "label"], event.target.value))}
             />
             {question ? (
-              <p className="text-[length:var(--sb-text-xs)] leading-relaxed text-[var(--sb-text-tertiary)]">The question: {question.stem}</p>
+              <p className="text-[length:var(--sb-text-xs)] leading-relaxed text-[var(--sb-text-tertiary)]">The question starts: {question.stem}</p>
             ) : null}
           </div>
         );

@@ -213,7 +213,7 @@ export function CheckPart({
         {inApp === content.check.length
           ? `${inApp} real past questions. Get ${Math.ceil(inApp * 0.8)} right and this note moves up to Learning.`
           : inApp > 0
-            ? `${inApp} of these real past questions are in the app. Get ${Math.ceil(inApp * 0.8)} right and this note moves up to Learning.`
+            ? `${inApp} of these real past questions ${inApp === 1 ? "is" : "are"} in the app. Get ${Math.ceil(inApp * 0.8)} right and this note moves up to Learning.`
             : "These real past questions are not in the app yet."}
       </p>
       <div style={{ marginTop: 10 }}>

@@ -42,7 +42,8 @@ export function PhonePreview({
     bodyRef.current?.scrollTo({ top: 0 });
   }, [index]);
 
-  /* How far the card runs past the phone's card area, as it is edited. */
+  /* How far the card runs past the phone's card area, as it is edited. Up to
+     20px is only the empty space under its last line. */
   useEffect(() => {
     const body = bodyRef.current;
     const content = contentRef.current;
@@ -51,12 +52,12 @@ export function PhonePreview({
     const observer = new ResizeObserver(measure);
     observer.observe(content);
     return () => observer.disconnect();
-  }, [view]);
+  }, [view, index]);
 
   const nothing = () => undefined;
 
   return (
-    <div className="mx-auto w-full max-w-[392px] space-y-3">
+    <div className="space-y-3 sm:mx-auto sm:w-full sm:max-w-[392px]">
       {view === "cards" ? (
         <div className="flex items-center gap-2">
           <Button type="button" variant="secondary" size="icon" aria-label="Card before" disabled={index === 0} onClick={() => onIndexChange(index - 1)}>
@@ -79,10 +80,11 @@ export function PhonePreview({
         </div>
       ) : null}
 
-      <div className={s.phone}>
+      {/* Edge to edge on a phone, so a card is as wide here as it is for students. */}
+      <div className={cn(s.phone, "-mx-4 sm:mx-0")}>
         <div className={cn("sb-ui", s.tokens, reader.root)} style={{ padding: "12px 16px" }}>
           {view === "cards" ? (
-            <div className={reader.deck} style={{ height: 748, minHeight: 0, maxHeight: "none", paddingBottom: 0 }}>
+            <div className={reader.deck} style={{ height: 760, minHeight: 0, maxHeight: "none", paddingBottom: 0 }}>
               <div>
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 8 }}>
                   <span style={{ fontWeight: 600 }}>{card.name}</span>
@@ -117,10 +119,10 @@ export function PhonePreview({
           role="status"
           className={cn(
             "min-h-8 text-center text-[length:var(--sb-text-xs)]",
-            extra > 4 ? "text-[var(--sb-warning)]" : "text-[var(--sb-text-tertiary)]",
+            extra > 20 ? "text-[var(--sb-warning)]" : "text-[var(--sb-text-tertiary)]",
           )}
         >
-          {extra > 4
+          {extra > 20
             ? "This card is longer than a phone screen, so students have to scroll it. Shorten it if you can."
             : "Fits one phone screen."}
         </p>
