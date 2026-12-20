@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ConfirmButton } from "@/components/ui/confirm-button";
 import { Field } from "@/components/ui/field";
 import { FilterChips } from "@/components/ui/toolbar";
-import { adminVideosApi, clock, youtubeAt, type AdminVideo, type VideoLink, type VideoShape } from "@/lib/api/admin-videos";
+import { adminVideosApi, clock, youtubeAt, type AdminVideo, type VideoLink, type VideoLinkKind, type VideoShape } from "@/lib/api/admin-videos";
 import { formatInteger } from "@/lib/utils/format";
 import { ExternalLink, Eye, EyeOff, Link2, Trash2 } from "lucide-react";
 import Link from "next/link";
@@ -16,6 +16,11 @@ import { toast } from "sonner";
 const SHAPES = [
   { value: "SHORT", label: "Short (upright)" },
   { value: "WIDE", label: "Long lesson (wide)" },
+];
+
+const KINDS = [
+  { value: "WORKED", label: "Solves this question" },
+  { value: "RELATED", label: "Same idea, other question" },
 ];
 
 export function showVideoError(title: string, error: unknown) {
@@ -147,7 +152,9 @@ export function VideoPanel({
         <div>
           <h3 className="text-[length:var(--sb-text-base)] font-semibold text-[var(--sb-text)]">Questions in this video</h3>
           <p className={small}>
-            Only link a question the video works through. A bonus question asked at the end, with no working, gets no link.
+            &quot;Solves this question&quot;: the video works through it. &quot;Same idea, other question&quot;: the video
+            doesn&apos;t solve it but explains the idea behind it, like a bonus question asked at the end. Students see that
+            one with a note that it solves a similar question, until the question gets a video of its own.
           </p>
         </div>
 
@@ -169,6 +176,7 @@ export function VideoPanel({
 
 function LinkRow({ video, link, onChanged }: { video: AdminVideo; link: VideoLink; onChanged: () => Promise<unknown> }) {
   const [editing, setEditing] = useState(false);
+  const [kind, setKind] = useState<VideoLinkKind>(link.kind);
   const [start, setStart] = useState(clock(link.startSeconds));
   const [end, setEnd] = useState(clock(link.endSeconds));
   const [busy, setBusy] = useState(false);
@@ -177,12 +185,12 @@ function LinkRow({ video, link, onChanged }: { video: AdminVideo; link: VideoLin
   async function save() {
     setBusy(true);
     try {
-      await adminVideosApi.link(video.id, link.questionId, { start: start.trim() || "0", end: end.trim() || null });
+      await adminVideosApi.link(video.id, link.questionId, { kind, start: start.trim() || "0", end: end.trim() || null });
       await onChanged();
       setEditing(false);
-      toast.success("Times saved");
+      toast.success("Saved");
     } catch (error) {
-      showVideoError("Could not save the times", error);
+      showVideoError("Could not save the link", error);
     } finally {
       setBusy(false);
     }
@@ -207,24 +215,39 @@ function LinkRow({ video, link, onChanged }: { video: AdminVideo; link: VideoLin
         <span className="text-[var(--sb-text-secondary)]">
           {[q.board, q.subject, q.year].filter(Boolean).join(" ")}
         </span>
+        {link.kind === "RELATED" ? <Badge tone="info">Same idea, other question</Badge> : null}
+        {link.replaced ? <Badge tone="neutral">Replaced: the question has its own video now</Badge> : null}
         {q.reviewStatus !== "PUBLISHED" ? <Badge tone="warning">Not published: students can&apos;t see it yet</Badge> : null}
       </div>
       <p className="line-clamp-2 text-[length:var(--sb-text-sm)] text-[var(--sb-text-secondary)]">{q.excerpt}</p>
 
       {editing ? (
-        <div className="flex flex-wrap items-end gap-2">
-          <div className="w-28">
-            <Field label="Starts at" size="sm" value={start} onChange={(e) => setStart(e.target.value)} />
+        <div className="space-y-2">
+          <FilterChips options={KINDS} value={kind} onChange={(value) => setKind(value as VideoLinkKind)} />
+          <div className="flex flex-wrap items-end gap-2">
+            <div className="w-28">
+              <Field label="Starts at" size="sm" value={start} onChange={(e) => setStart(e.target.value)} />
+            </div>
+            <div className="w-28">
+              <Field label="Stops at" size="sm" value={end} onChange={(e) => setEnd(e.target.value)} placeholder="the end" />
+            </div>
+            <Button type="button" size="sm" isLoading={busy} onClick={save}>
+              Save
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                setKind(link.kind);
+                setStart(clock(link.startSeconds));
+                setEnd(clock(link.endSeconds));
+                setEditing(false);
+              }}
+            >
+              Cancel
+            </Button>
           </div>
-          <div className="w-28">
-            <Field label="Stops at" size="sm" value={end} onChange={(e) => setEnd(e.target.value)} placeholder="the end" />
-          </div>
-          <Button type="button" size="sm" isLoading={busy} onClick={save}>
-            Save times
-          </Button>
-          <Button type="button" size="sm" variant="ghost" onClick={() => setEditing(false)}>
-            Cancel
-          </Button>
         </div>
       ) : (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -242,7 +265,7 @@ function LinkRow({ video, link, onChanged }: { video: AdminVideo; link: VideoLin
               Check the start
             </Button>
             <Button type="button" variant="ghost" size="sm" onClick={() => setEditing(true)}>
-              Change times
+              Edit
             </Button>
             <ConfirmButton size="sm" variant="secondary" confirmLabel="Yes, unlink" onConfirm={unlink}>
               Unlink
@@ -256,6 +279,7 @@ function LinkRow({ video, link, onChanged }: { video: AdminVideo; link: VideoLin
 
 function AddLink({ video, onChanged }: { video: AdminVideo; onChanged: () => Promise<unknown> }) {
   const [questionId, setQuestionId] = useState("");
+  const [kind, setKind] = useState<VideoLinkKind>("WORKED");
   const [start, setStart] = useState("0:00");
   const [end, setEnd] = useState("");
   const [busy, setBusy] = useState(false);
@@ -269,10 +293,11 @@ function AddLink({ video, onChanged }: { video: AdminVideo; onChanged: () => Pro
     }
     setBusy(true);
     try {
-      await adminVideosApi.link(video.id, id, { start: start.trim() || "0", end: end.trim() || null });
+      await adminVideosApi.link(video.id, id, { kind, start: start.trim() || "0", end: end.trim() || null });
       await onChanged();
       toast.success(`Question #${id} linked`);
       setQuestionId("");
+      setKind("WORKED");
       setStart("0:00");
       setEnd("");
     } catch (error) {
@@ -285,6 +310,7 @@ function AddLink({ video, onChanged }: { video: AdminVideo; onChanged: () => Pro
   return (
     <form onSubmit={add} className="space-y-2 rounded-[var(--sb-radius)] border border-dashed border-[var(--sb-border)] p-3">
       <p className="text-[length:var(--sb-text-sm)] font-medium text-[var(--sb-text)]">Link a question</p>
+      <FilterChips options={KINDS} value={kind} onChange={(value) => setKind(value as VideoLinkKind)} />
       <div className="flex flex-wrap items-end gap-2">
         <div className="w-32">
           <Field label="Question number" size="sm" value={questionId} onChange={(e) => setQuestionId(e.target.value)} placeholder="4948" inputMode="numeric" />

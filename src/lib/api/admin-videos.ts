@@ -9,9 +9,16 @@ import type { SuccessEnvelope } from "@/lib/api/types";
  */
 
 export type VideoShape = "SHORT" | "WIDE";
+/** WORKED = the video solves this question. RELATED = it solves a similar
+    question and explains the same idea (a bonus question, say). */
+export type VideoLinkKind = "WORKED" | "RELATED";
 
 export type VideoLink = {
   questionId: number;
+  kind: VideoLinkKind;
+  /** RELATED only: the question now has a live video of its own, so
+      students no longer see this one. */
+  replaced: boolean;
   startSeconds: number;
   endSeconds: number | null;
   question: {
@@ -40,7 +47,8 @@ export type AdminVideo = {
 /** Times go as typed ("1:25" or "85"); the server reads them. */
 export type NewVideo = { link: string; title: string; shape: VideoShape; duration?: string | null };
 export type VideoPatch = { title?: string; shape?: VideoShape; duration?: string | null; isLive?: boolean };
-export type LinkTimes = { start: string; end?: string | null };
+/** Always send kind: left out, the server takes WORKED. */
+export type LinkBody = { kind: VideoLinkKind; start: string; end?: string | null };
 
 const BASE = "/api/admin/videos";
 
@@ -62,8 +70,8 @@ export const adminVideosApi = {
   remove(id: number) {
     return call<{ deleted: boolean }>(`${BASE}/${id}`, { method: "DELETE" });
   },
-  link(id: number, questionId: number, times: LinkTimes) {
-    return call<AdminVideo>(`${BASE}/${id}/questions/${questionId}`, { method: "PUT", body: JSON.stringify(times) });
+  link(id: number, questionId: number, body: LinkBody) {
+    return call<AdminVideo>(`${BASE}/${id}/questions/${questionId}`, { method: "PUT", body: JSON.stringify(body) });
   },
   unlink(id: number, questionId: number) {
     return call<AdminVideo>(`${BASE}/${id}/questions/${questionId}`, { method: "DELETE" });
