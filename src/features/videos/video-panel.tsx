@@ -7,6 +7,7 @@ import { ConfirmButton } from "@/components/ui/confirm-button";
 import { Field } from "@/components/ui/field";
 import { FilterChips } from "@/components/ui/toolbar";
 import { adminVideosApi, clock, youtubeAt, type AdminVideo, type VideoLink, type VideoLinkKind, type VideoShape } from "@/lib/api/admin-videos";
+import { VideoPagePanel } from "@/features/videos/video-page-panel";
 import { formatInteger } from "@/lib/utils/format";
 import { ExternalLink, Eye, EyeOff, Link2, Trash2 } from "lucide-react";
 import Link from "next/link";
@@ -188,6 +189,8 @@ export function VideoPanel({
 
         <AddLink video={video} onChanged={onChanged} />
       </section>
+
+      <VideoPagePanel video={video} onChanged={onChanged} />
     </div>
   );
 }

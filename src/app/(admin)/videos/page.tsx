@@ -151,6 +151,7 @@ function VideoRow({ video, selected, onOpen }: { video: AdminVideo; selected: bo
             {video.durationSeconds ? ` · ${clock(video.durationSeconds)}` : ""}
             {` · ${video.links.length} ${video.links.length === 1 ? "question" : "questions"}`}
             {students ? ` · ${formatInteger(students)} watched` : ""}
+            {video.page ? (video.page.showing ? " · page on the site" : " · page not on the site") : ""}
           </span>
         </span>
         {video.isLive ? <Badge tone="success">Live</Badge> : <Badge tone="neutral">Off</Badge>}
