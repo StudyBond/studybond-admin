@@ -46,7 +46,8 @@ export type AdminVideo = {
 
 /** Times go as typed ("1:25" or "85"); the server reads them. */
 export type NewVideo = { link: string; title: string; shape: VideoShape; duration?: string | null };
-export type VideoPatch = { title?: string; shape?: VideoShape; duration?: string | null; isLive?: boolean };
+/** link swaps the YouTube video (to fix a wrong one); questions stay linked. */
+export type VideoPatch = { link?: string; title?: string; shape?: VideoShape; duration?: string | null; isLive?: boolean };
 /** Always send kind: left out, the server takes WORKED. */
 export type LinkBody = { kind: VideoLinkKind; start: string; end?: string | null };
 

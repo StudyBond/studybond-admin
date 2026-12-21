@@ -40,12 +40,15 @@ export function VideoPanel({
   onChanged: () => Promise<unknown>;
   onDeleted: () => Promise<unknown>;
 }) {
+  const savedLink = youtubeAt(video.youtubeId);
+  const [link, setLink] = useState(savedLink);
   const [title, setTitle] = useState(video.title);
   const [shape, setShape] = useState<VideoShape>(video.shape);
   const [duration, setDuration] = useState(clock(video.durationSeconds));
   const [busy, setBusy] = useState<string | null>(null);
 
-  const changed = title.trim() !== video.title || shape !== video.shape || duration.trim() !== clock(video.durationSeconds);
+  const linkChanged = link.trim() !== savedLink;
+  const changed = linkChanged || title.trim() !== video.title || shape !== video.shape || duration.trim() !== clock(video.durationSeconds);
 
   async function run(label: string, action: () => Promise<unknown>, done?: string) {
     setBusy(label);
@@ -81,6 +84,13 @@ export function VideoPanel({
           </div>
         </div>
 
+        <Field
+          label="YouTube link"
+          hint="Paste the right link to fix a wrong one. The questions stay linked."
+          value={link}
+          onChange={(e) => setLink(e.target.value)}
+          maxLength={300}
+        />
         <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_9rem]">
           <Field label="Title" hint="Students see it" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={160} />
           <Field label="Length" hint="Like 2:57" value={duration} onChange={(e) => setDuration(e.target.value)} />
@@ -96,7 +106,15 @@ export function VideoPanel({
             onClick={() =>
               run(
                 "save",
-                () => adminVideosApi.update(video.id, { title: title.trim(), shape, duration: duration.trim() || null }),
+                async () => {
+                  const saved = await adminVideosApi.update(video.id, {
+                    ...(linkChanged ? { link: link.trim() } : {}),
+                    title: title.trim(),
+                    shape,
+                    duration: duration.trim() || null,
+                  });
+                  setLink(youtubeAt(saved.youtubeId));
+                },
                 "Saved",
               )
             }
