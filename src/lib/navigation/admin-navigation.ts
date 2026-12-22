@@ -8,6 +8,7 @@ import {
   Clapperboard,
   ClipboardCheck,
   FileWarning,
+  Flame,
   Gift,
   GraduationCap,
   Images,
@@ -229,6 +230,12 @@ export const adminNavigation: AdminNavGroup[] = [
         label: "Alerts and news",
         icon: BellRing,
         description: "Pause alerts, and write notices for students",
+      },
+      {
+        href: "/spark",
+        label: "Spark",
+        icon: Flame,
+        description: "The AI tutor: switch it off, set its spending, give credits",
       },
       {
         href: "/audit-logs",

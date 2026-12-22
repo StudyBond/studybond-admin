@@ -550,3 +550,14 @@ export type PictureMaker = PictureTask["maker"];
 /** A picture still to come for a question, as the question list sends it. */
 export type OpenPicture = NonNullable<QuestionRecord["openPictures"]>[number];
 export type HandwritingSheet = JsonResponse<"/api/pictures/handwriting-sheet", "get", 200>;
+
+/* Spark, the AI tutor (admin). */
+export type AdminSparkStatus = JsonResponse<"/api/admin/spark/", "get", 200>["data"];
+export type AdminSparkHistoryItem = AdminSparkStatus["history"][number];
+export type AdminSparkPremiumPlan = AdminSparkStatus["premiumPlans"][number];
+export type AdminSparkDays = JsonResponse<"/api/admin/spark/days", "get", 200>["data"];
+export type AdminSparkDay = AdminSparkDays["days"][number];
+export type AdminSparkStudent = JsonResponse<"/api/admin/spark/students/{userId}", "get", 200>["data"];
+export type AdminSparkLimitsInput = JsonRequestBody<"/api/admin/spark/limits", "put">;
+export type AdminSparkTestResult = JsonResponse<"/api/admin/spark/test", "post", 200>["data"];
+export type AdminSparkGrantResult = JsonResponse<"/api/admin/spark/grant", "post", 200>["data"];
