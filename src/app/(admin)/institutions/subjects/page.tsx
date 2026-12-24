@@ -43,6 +43,7 @@ const ICON_OPTIONS = [
   "gavel",
   "scale",
   "scroll",
+  "mosque",
   "coins",
   "banknote",
   "globe",
@@ -50,6 +51,16 @@ const ICON_OPTIONS = [
   "languages",
   "music",
   "palette",
+  "church",
+  "feather",
+  "chart-line",
+  "receipt-text",
+  "store",
+  "hourglass",
+  "tractor",
+  "cooking-pot",
+  "volleyball",
+  "monitor",
 ].map((value) => ({ label: value, value }));
 
 /** Palette tokens the student app knows. Unknown ones fall back to slate. */
