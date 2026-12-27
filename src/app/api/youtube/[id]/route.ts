@@ -9,7 +9,7 @@ type RouteContext = { params: Promise<{ id: string }> };
 
 async function read(url: string): Promise<string | null> {
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(6000), headers: { "accept-language": "en" } });
+    const response = await fetch(url, { signal: AbortSignal.timeout(9000), headers: { "accept-language": "en" } });
     return response.ok ? await response.text() : null;
   } catch {
     return null;
@@ -25,6 +25,14 @@ function titleIn(json: string | null): string | null {
   }
 }
 
+/** From the page's own tag: <meta itemprop="duration" content="PT2M58S">. */
+function lengthIn(html: string | null): number | null {
+  const parts = html?.match(/itemprop="duration" content="PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?"/);
+  if (!parts) return null;
+  const [hours, minutes, seconds] = parts.slice(1).map((part) => Number(part ?? 0));
+  return hours * 3600 + minutes * 60 + seconds || null;
+}
+
 export async function GET(request: NextRequest, { params }: RouteContext) {
   if (!request.cookies.has(ADMIN_ACCESS_COOKIE) && !request.cookies.has(ADMIN_REFRESH_COOKIE)) {
     return NextResponse.json({ title: null, seconds: null }, { status: 401 });
@@ -35,6 +43,5 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
     read(`https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=${id}`),
     read(`https://www.youtube.com/shorts/${id}`),
   ]);
-  const seconds = Math.round(Number(page?.match(/"approxDurationMs":"(\d+)"/)?.[1]) / 1000);
-  return NextResponse.json({ title: titleIn(info), seconds: seconds > 0 ? seconds : null });
+  return NextResponse.json({ title: titleIn(info), seconds: lengthIn(page) });
 }
