@@ -6,7 +6,7 @@ import { ConfirmButton } from "@/components/ui/confirm-button";
 import { CustomSelect } from "@/components/ui/custom-select";
 import { Field, FieldShell, TextArea } from "@/components/ui/field";
 import { FilterChips } from "@/components/ui/toolbar";
-import { showVideoError } from "@/features/videos/video-panel";
+import { showVideoError } from "@/features/videos/show-video-error";
 import {
   adminVideosApi,
   slugFrom,

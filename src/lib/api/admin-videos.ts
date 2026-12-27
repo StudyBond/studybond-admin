@@ -13,6 +13,16 @@ export type VideoShape = "SHORT" | "WIDE";
     question and explains the same idea (a bonus question, say). */
 export type VideoLinkKind = "WORKED" | "RELATED";
 
+export type WatchCounts = { students: number; plays: number; finished: number };
+
+/** The card under the explanation: who it was shown to (in view for a second)
+    and who tapped it. Counted from 27 December 2026. */
+export type CardCounts = { shownStudents: number; shows: number; clickedStudents: number; clicks: number };
+
+/** An equal piece of a question's part. reached = students who got as far as
+    "from"; stopped = students who went no further than this piece. */
+export type WatchStretch = { from: number; to: number; reached: number; stopped: number };
+
 export type VideoLink = {
   questionId: number;
   kind: VideoLinkKind;
@@ -29,7 +39,9 @@ export type VideoLink = {
     reviewStatus: string;
     excerpt: string;
   };
-  watch: { students: number; plays: number; finished: number };
+  /** stretches is [] when nobody has watched. */
+  watch: WatchCounts & { stretches: WatchStretch[] };
+  card: CardCounts;
 };
 
 export type AdminVideo = {
@@ -39,6 +51,9 @@ export type AdminVideo = {
   shape: VideoShape;
   durationSeconds: number | null;
   isLive: boolean;
+  /** The whole video, each student counted once. Includes questions since unlinked. */
+  watch: WatchCounts;
+  card: CardCounts;
   createdAt: string;
   updatedAt: string;
   links: VideoLink[];
@@ -103,6 +118,13 @@ const BASE = "/api/admin/videos";
 async function call<T>(input: string, init?: RequestInit): Promise<T> {
   const envelope = await apiClient<SuccessEnvelope<T>>(input, init);
   return envelope.data;
+}
+
+/** The title and length YouTube has for a video; null for what it won't say. */
+export async function youtubeDetails(youtubeId: string): Promise<{ title: string | null; seconds: number | null }> {
+  const response = await fetch(`/api/youtube/${youtubeId}`);
+  if (!response.ok) return { title: null, seconds: null };
+  return response.json();
 }
 
 export const adminVideosApi = {
