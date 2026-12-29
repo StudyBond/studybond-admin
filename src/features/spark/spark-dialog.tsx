@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/utils/cn";
 import { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 
@@ -12,12 +13,15 @@ export function SparkDialog({
   open,
   title,
   busy,
+  tall,
   onClose,
   children,
 }: {
   open: boolean;
   title: string;
   busy?: boolean;
+  /** For a long form: the whole screen on a phone, and it scrolls. */
+  tall?: boolean;
   onClose: () => void;
   children: React.ReactNode;
 }) {
@@ -31,7 +35,9 @@ export function SparkDialog({
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
-      opener?.focus?.();
+      /* The button that opened it can be gone, for example on a deleted card. */
+      if (opener?.isConnected) opener.focus?.();
+      else document.querySelector<HTMLElement>("[data-focus-fallback]")?.focus();
     };
   }, [open]);
 
@@ -45,12 +51,16 @@ export function SparkDialog({
       }
       if (event.key !== "Tab") return;
       const focusable = Array.from(
-        ref.current?.querySelectorAll<HTMLElement>("button:not(:disabled), input, textarea") ?? [],
+        ref.current?.querySelectorAll<HTMLElement>("a[href], button:not(:disabled), input:not(:disabled), textarea:not(:disabled)") ?? [],
       );
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (!first || !last) return;
-      if (event.shiftKey && document.activeElement === first) {
+      /* A button that was busy or has gone leaves focus outside; bring it back. */
+      if (!ref.current?.contains(document.activeElement)) {
+        event.preventDefault();
+        first.focus();
+      } else if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {
@@ -66,7 +76,7 @@ export function SparkDialog({
 
   return createPortal(
     <div
-      className="sb-fade fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+      className={cn("sb-fade fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4", tall && "max-sm:p-0")}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !busy) onClose();
       }}
@@ -76,7 +86,10 @@ export function SparkDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="flex w-full max-w-[460px] flex-col gap-3.5 rounded-[var(--sb-radius-xl)] border border-[var(--sb-border-hover)] bg-[var(--sb-surface-2)] p-[22px] shadow-[var(--sb-shadow-xl)]"
+        className={cn(
+          "flex w-full max-w-[460px] flex-col gap-3.5 rounded-[var(--sb-radius-xl)] border border-[var(--sb-border-hover)] bg-[var(--sb-surface-2)] p-[22px] shadow-[var(--sb-shadow-xl)]",
+          tall && "max-h-full overflow-y-auto overscroll-contain sm:max-w-[560px] max-sm:h-full max-sm:max-w-none max-sm:rounded-none max-sm:border-0 [&>*]:shrink-0",
+        )}
       >
         <h2 id={titleId} className="text-[length:var(--sb-text-lg)] font-semibold text-[var(--sb-text)]">
           {title}

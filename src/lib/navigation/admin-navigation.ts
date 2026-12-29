@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
   BellRing,
+  BookOpen,
   BookType,
   Building2,
   CalendarDays,
@@ -236,6 +237,14 @@ export const adminNavigation: AdminNavGroup[] = [
         label: "Spark",
         icon: Flame,
         description: "The AI tutor: switch it off, set its spending, give credits",
+        children: [
+          {
+            href: "/spark/knowledge",
+            label: "What Spark knows",
+            icon: BookOpen,
+            description: "The StudyBond guide and latest news Spark may use",
+          },
+        ],
       },
       {
         href: "/audit-logs",

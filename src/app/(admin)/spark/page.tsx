@@ -14,6 +14,7 @@ import { TodayStrip } from "@/features/spark/today-strip";
 import { adminSparkApi } from "@/lib/api/admin-spark";
 import type { AdminSparkStatus } from "@/lib/api/types";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import Link from "next/link";
 import { useState } from "react";
 
 const STATUS_KEY = ["admin", "spark", "status"] as const;
@@ -63,7 +64,17 @@ export default function SparkPage() {
       <PageHeader
         title={TITLE}
         description={DESCRIPTION}
-        meta={<SparkChips status={data} />}
+        meta={
+          <>
+            <SparkChips status={data} />
+            <Link
+              href="/spark/knowledge"
+              className="inline-flex min-h-11 items-center text-[length:var(--sb-text-sm)] text-[var(--sb-accent-text)] underline underline-offset-2 md:min-h-0"
+            >
+              What Spark knows
+            </Link>
+          </>
+        }
         action={data.paused ? null : <PauseButton onDone={apply} />}
       />
       <SparkBanner status={data} isSuperadmin={isSuperadmin} onDone={apply} />

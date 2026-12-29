@@ -561,3 +561,58 @@ export type AdminSparkStudent = JsonResponse<"/api/admin/spark/students/{userId}
 export type AdminSparkLimitsInput = JsonRequestBody<"/api/admin/spark/limits", "put">;
 export type AdminSparkTestResult = JsonResponse<"/api/admin/spark/test", "post", 200>["data"];
 export type AdminSparkGrantResult = JsonResponse<"/api/admin/spark/grant", "post", 200>["data"];
+
+/* What Spark knows. Written by hand until the generated contract has these. */
+export type AdminSparkEditor = { id: number; name: string };
+export type AdminSparkTopic = {
+  id: number;
+  slug: string;
+  title: string;
+  body: string;
+  position: number;
+  hidden: boolean;
+  updatedAt: string;
+  updatedBy: AdminSparkEditor | null;
+};
+export type AdminSparkNewsStatus = "DRAFT" | "LIVE" | "TAKEN_OFF";
+export type AdminSparkNews = {
+  id: number;
+  title: string;
+  fact: string;
+  boardCode: string | null;
+  sourceUrl: string | null;
+  /** YYYY-MM-DD */
+  lastDay: string;
+  status: AdminSparkNewsStatus;
+  ended: boolean;
+  needsCheck: boolean;
+  checkedAt: string | null;
+  updatedAt: string;
+  updatedBy: AdminSparkEditor | null;
+};
+export type AdminSparkBoard = { code: string; name: string };
+export type AdminSparkFillIn = { name: "premium_price"; now: string };
+export type AdminSparkKnowledge = {
+  topics: AdminSparkTopic[];
+  news: AdminSparkNews[];
+  boards: AdminSparkBoard[];
+  fillIns: AdminSparkFillIn[];
+};
+export type AdminSparkTopicVersion = {
+  id: number;
+  title: string;
+  body: string;
+  savedAt: string;
+  savedBy: AdminSparkEditor | null;
+};
+export type AdminSparkTopicInput = { title: string; body: string };
+export type AdminSparkTopicUpdate = AdminSparkTopicInput & { hidden: boolean; updatedAt: string };
+export type AdminSparkNewsInput = {
+  title: string;
+  fact: string;
+  boardCode: string | null;
+  sourceUrl: string | null;
+  lastDay: string;
+  live: boolean;
+  checked: boolean;
+};
