@@ -18,7 +18,7 @@ export const SUBJECT_SUGGESTIONS = [
   "Literature",
 ] as const;
 
-export const DIFFICULTY_SUGGESTIONS = ["Beginner", "Intermediate", "Advanced"] as const;
+export const DIFFICULTY_SUGGESTIONS = ["Easy", "Medium", "Hard"] as const;
 
 export const QUESTION_POOL_OPTIONS = [
   { value: "FREE_EXAM", label: "Free exam pool" },
