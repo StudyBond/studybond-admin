@@ -562,6 +562,15 @@ export type AdminSparkLimitsInput = JsonRequestBody<"/api/admin/spark/limits", "
 export type AdminSparkTestResult = JsonResponse<"/api/admin/spark/test", "post", 200>["data"];
 export type AdminSparkGrantResult = JsonResponse<"/api/admin/spark/grant", "post", 200>["data"];
 
+/* Spark credit packs. */
+export type AdminSparkPacks = JsonResponse<"/api/admin/spark/packs", "get", 200>["data"];
+export type AdminSparkPack = AdminSparkPacks["packs"][number];
+export type AdminSparkPackChange = JsonRequestBody<"/api/admin/spark/packs/{id}", "patch">;
+export type AdminSparkPackPayments = JsonResponse<"/api/admin/spark/packs/payments", "get", 200>["data"];
+export type AdminSparkPackPayment = AdminSparkPackPayments["payments"][number];
+export type AdminSparkPackPaymentsQuery = QueryParams<"/api/admin/spark/packs/payments", "get">;
+export type AdminSparkPackTotals = JsonResponse<"/api/admin/spark/packs/totals", "get", 200>["data"];
+
 /* What Spark knows. Written by hand until the generated contract has these. */
 export type AdminSparkEditor = { id: number; name: string };
 export type AdminSparkTopic = {

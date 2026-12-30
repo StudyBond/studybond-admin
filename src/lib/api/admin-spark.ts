@@ -6,6 +6,11 @@ import type {
   AdminSparkLimitsInput,
   AdminSparkNews,
   AdminSparkNewsInput,
+  AdminSparkPackChange,
+  AdminSparkPackPayments,
+  AdminSparkPackPaymentsQuery,
+  AdminSparkPacks,
+  AdminSparkPackTotals,
   AdminSparkStatus,
   AdminSparkStudent,
   AdminSparkTestResult,
@@ -22,6 +27,9 @@ import type {
  * Any admin can read everything, pause Spark and send a test. Switching it
  * back on, the limits, the naira rate and giving credits are superadmin
  * only; the backend refuses the rest with 403.
+ *
+ * Credit packs: any admin can see the packs, the payments and the money.
+ * Changing a pack and switching selling on or off are superadmin only.
  *
  * What Spark knows: the guide is superadmin only to change. Any admin can
  * write and delete news drafts; everything else about news is superadmin only.
@@ -61,6 +69,23 @@ export const adminSparkApi = {
   },
   test(message: string) {
     return call<AdminSparkTestResult>(`${BASE}/test`, { method: "POST", body: JSON.stringify({ message }) });
+  },
+  packs() {
+    return call<AdminSparkPacks>(`${BASE}/packs`);
+  },
+  setPacksOnSale(onSale: boolean) {
+    return call<AdminSparkPacks>(`${BASE}/packs/on-sale`, { method: "PUT", body: JSON.stringify({ onSale }) });
+  },
+  changePack(id: number, change: AdminSparkPackChange) {
+    return call<AdminSparkPacks>(`${BASE}/packs/${id}`, { method: "PATCH", body: JSON.stringify(change) });
+  },
+  packPayments({ status, page = 1, limit = 20 }: AdminSparkPackPaymentsQuery) {
+    const search = new URLSearchParams({ page: String(page), limit: String(limit) });
+    if (status) search.set("status", status);
+    return call<AdminSparkPackPayments>(`${BASE}/packs/payments?${search}`);
+  },
+  packTotals() {
+    return call<AdminSparkPackTotals>(`${BASE}/packs/totals`);
   },
   knowledge() {
     return call<AdminSparkKnowledge>(`${BASE}/knowledge`);
