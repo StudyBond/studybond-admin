@@ -11,11 +11,10 @@ import { formatInteger } from "@/lib/utils/format";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
+import { creditPriceRange, creditPriceText } from "./lib/packs";
 import {
-  CHEAPEST_PACK_CREDIT_NAIRA,
   DAILY_CREDITS_MAX,
   DAILY_CREDITS_MIN,
-  DEAREST_PACK_CREDIT_NAIRA,
   naira,
   OLD_SERVER_DAILY_CREDITS,
   readAmount,
@@ -25,6 +24,7 @@ import {
   type Pair,
 } from "./lib/spark-calc";
 import { hoursSinceLagosMidnight, lagosDayTime } from "./lib/spark-format";
+import { usePacks } from "./packs/shared";
 import { SparkDialog, SparkNote } from "./spark-dialog";
 
 const MONO = "font-mono text-[length:var(--sb-text-base)]";
@@ -121,7 +121,11 @@ export function LimitsPanel({
     nextOverride !== rate.overridePerUsd;
   const rateInRange = nextOverride === null || (nextOverride >= 100 && nextOverride <= 100_000);
 
+  /* If the packs can't be loaded, this falls back to fixed prices. */
+  const creditPrice = creditPriceRange(usePacks().data?.packs);
+
   const calc = sparkCalc({
+    cheapestCreditNaira: creditPrice.cheapest,
     savedPlatform: saved.dailySpendLimitUsd,
     savedStudent: saved.studentDailySpendLimitUsd,
     platform: platformValue,
@@ -323,8 +327,8 @@ export function LimitsPanel({
                   {calc.dailyCreditsCost} a day ({calc.dailyCreditsWeekCost} a week).{" "}
                   {calc.freeOverCap ? null : (
                     <>
-                      Only students with bought credits can get near the cap, and they pay ₦{CHEAPEST_PACK_CREDIT_NAIRA.toFixed(2)} to ₦
-                      {DEAREST_PACK_CREDIT_NAIRA} a credit for answers that cost us about {calc.costEachNaira}.{" "}
+                      Only students with bought credits can get near the cap, and they pay {creditPriceText(creditPrice)} a credit for
+                      answers that cost us about {calc.costEachNaira}.{" "}
                     </>
                   )}
                   The cap is there to stop a runaway chat or a bug, not normal use.
