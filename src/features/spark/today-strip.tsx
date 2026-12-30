@@ -5,7 +5,7 @@ import { formatInteger } from "@/lib/utils/format";
 import { naira, nairaExact } from "./lib/spark-calc";
 import { usd } from "./lib/spark-format";
 
-function Cell({ label, value, hint, children }: { label: string; value: string; hint: string; children?: React.ReactNode }) {
+export function Cell({ label, value, hint, children }: { label: string; value: string; hint: string; children?: React.ReactNode }) {
   return (
     <div className="min-w-0 bg-[var(--sb-surface-1)] p-4">
       <p className="text-[length:var(--sb-text-xs)] font-medium text-[var(--sb-text-secondary)]">{label}</p>

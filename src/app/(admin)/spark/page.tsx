@@ -73,6 +73,12 @@ export default function SparkPage() {
             >
               What Spark knows
             </Link>
+            <Link
+              href="/spark/packs"
+              className="inline-flex min-h-11 items-center text-[length:var(--sb-text-sm)] text-[var(--sb-accent-text)] underline underline-offset-2 md:min-h-0"
+            >
+              Credit packs
+            </Link>
           </>
         }
         action={data.paused ? null : <PauseButton onDone={apply} />}
