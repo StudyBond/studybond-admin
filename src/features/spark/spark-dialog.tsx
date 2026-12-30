@@ -87,8 +87,8 @@ export function SparkDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         className={cn(
-          "flex w-full max-w-[460px] flex-col gap-3.5 rounded-[var(--sb-radius-xl)] border border-[var(--sb-border-hover)] bg-[var(--sb-surface-2)] p-[22px] shadow-[var(--sb-shadow-xl)]",
-          tall && "max-h-full overflow-y-auto overscroll-contain sm:max-w-[560px] max-sm:h-full max-sm:max-w-none max-sm:rounded-none max-sm:border-0 [&>*]:shrink-0",
+          "flex max-h-full w-full max-w-[460px] flex-col gap-3.5 overflow-y-auto overscroll-contain rounded-[var(--sb-radius-xl)] border border-[var(--sb-border-hover)] bg-[var(--sb-surface-2)] p-[22px] shadow-[var(--sb-shadow-xl)] [&>*]:shrink-0",
+          tall && "sm:max-w-[560px] max-sm:h-full max-sm:max-w-none max-sm:rounded-none max-sm:border-0",
         )}
       >
         <h2 id={titleId} className="text-[length:var(--sb-text-lg)] font-semibold text-[var(--sb-text)]">

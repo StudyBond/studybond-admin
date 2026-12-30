@@ -36,6 +36,8 @@ export type Column<T> = {
   numeric?: boolean;
   /** Hide this column in the mobile card (keep it in the table). */
   hideOnCard?: boolean;
+  /** Take the full width of the mobile card. For cells that hold a sentence. */
+  wideOnCard?: boolean;
   /** Hide in the table until this breakpoint. Keeps wide tables honest. */
   showFrom?: "lg" | "xl";
   /** Optional fixed column width, e.g. "12rem". */
@@ -199,7 +201,7 @@ export function DataTable<T>({
               {secondary.length ? (
                 <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5">
                   {secondary.map((column) => (
-                    <div key={column.key} className="min-w-0">
+                    <div key={column.key} className={cn("min-w-0", column.wideOnCard && "col-span-2")}>
                       <dt className="text-[length:var(--sb-text-xs)] text-[var(--sb-text-tertiary)]">
                         {column.header}
                       </dt>
