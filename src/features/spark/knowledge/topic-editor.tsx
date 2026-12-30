@@ -125,7 +125,7 @@ export function TopicEditor({
   });
 
   const busy = save.isPending;
-  const price = fillIns.find((fill) => fill.name === "premium_price");
+  const used = fillIns.filter((fill) => draft.body.includes(`{{${fill.name}}}`));
 
   return (
     <div className="space-y-4">
@@ -170,11 +170,11 @@ export function TopicEditor({
             onChange={(event) => set("body", event.target.value)}
           />
           <Count length={draft.body.trim().length} limit={LIMITS.body} />
-          {price && draft.body.includes("{{premium_price}}") ? (
-            <p className={cn(MUTED, "break-words")}>
-              Spark swaps {"{{premium_price}}"} for: {price.now}
+          {used.map((fill) => (
+            <p key={fill.name} className={cn(MUTED, "break-words")}>
+              Spark swaps {`{{${fill.name}}}`} for: {fill.now}
             </p>
-          ) : null}
+          ))}
         </div>
 
         {base ? (

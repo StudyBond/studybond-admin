@@ -204,16 +204,20 @@ export function topicDirty(draft: TopicDraft, base: AdminSparkTopic | null) {
   return draft.title !== saved.title || draft.body !== saved.body || draft.hidden !== saved.hidden;
 }
 
+/** What Spark fills in when it opens a topic. */
+export const FILL_INS = ["premium_price", "premium_daily_credits"] as const;
+
 export function topicProblems(draft: TopicDraft) {
   const problems: { title?: string; body?: string } = {};
   const title = draft.title.trim();
   const body = draft.body.trim();
   if (!title) problems.title = "Write a title.";
   else if (title.length > LIMITS.title) problems.title = `Keep the title to ${LIMITS.title} letters or fewer.`;
-  const unknown = (body.match(/\{\{[\s\S]*?\}\}/g) ?? []).find((token) => token !== "{{premium_price}}");
+  const known: string[] = FILL_INS.map((name) => `{{${name}}}`);
+  const unknown = (body.match(/\{\{[\s\S]*?\}\}/g) ?? []).find((token) => !known.includes(token));
   if (!body) problems.body = "Write what Spark should know.";
   else if (body.length > LIMITS.body) problems.body = `Keep this to ${LIMITS.body} letters or fewer.`;
-  else if (unknown) problems.body = `Spark cannot fill in ${unknown}. Only {{premium_price}} works.`;
+  else if (unknown) problems.body = `Spark cannot fill in ${unknown}. Only ${known.join(" and ")} work.`;
   return problems;
 }
 

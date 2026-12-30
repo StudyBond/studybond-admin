@@ -16,6 +16,11 @@ export const DEAREST_PACK_CREDIT_NAIRA = 10;
 
 const DAYS_PER_MONTH = 30.4375;
 
+export const DAILY_CREDITS_MIN = 1;
+export const DAILY_CREDITS_MAX = 20;
+/** A server too old to send the number always gives this many. */
+export const OLD_SERVER_DAILY_CREDITS = 3;
+
 export type Pair = { now: string; next: string; changed: boolean };
 
 export type PremiumPlan = { code: string; name: string; priceNaira: number; durationMonths: number };
@@ -27,6 +32,9 @@ export type CalcInput = {
   /** What the admin typed. */
   platform: number;
   student: number;
+  /** Premium's free credits a day: the saved number, and the typed one (null when it can't be saved). */
+  savedDaily: number;
+  daily: number | null;
   nairaPerUsd: number;
   /** Claude Console balance, US$. 0 when not typed. */
   balanceUsd: number;
@@ -42,6 +50,13 @@ export type CalcInput = {
 export function readAmount(text: string): number {
   const value = Number.parseFloat(String(text).replace(/[^0-9.]/g, ""));
   return Number.isFinite(value) ? value : 0;
+}
+
+/** A whole number from 1 to 20, or null. */
+export function readDailyCredits(text: string): number | null {
+  if (!/^\s*\d+\s*$/.test(text)) return null;
+  const value = Number(text);
+  return value >= DAILY_CREDITS_MIN && value <= DAILY_CREDITS_MAX ? value : null;
 }
 
 export const dollars = (usd: number) => `$${usd.toFixed(2)}`;
@@ -95,12 +110,16 @@ export function sparkCalc(input: CalcInput) {
   const N = (usd: number) => naira(usd * rate);
   const answers = (usd: number) => (cpa ? `About ${wholeNumber(usd / cpa)}` : "No answers yet");
   const { savedPlatform: sp, savedStudent: ss, platform, student, spentTodayUsd: spent, hoursToday, balanceUsd: bal } = input;
+  const { savedDaily, daily } = input;
+  const dailyPair = (format: (credits: number) => string): Pair =>
+    textPair(format(savedDaily), daily === null ? `Type ${DAILY_CREDITS_MIN} to ${DAILY_CREDITS_MAX}` : format(daily));
 
   const one = {
     cap: pair((x) => `${dollars(x)} · ${N(x)}`, ss, student),
     answers: pair(answers, ss, student),
     paid: pair((x) => (cpa ? `₦${wholeNumber(Math.floor(x / cpa) * CHEAPEST_PACK_CREDIT_NAIRA)}+` : "Not known yet"), ss, student),
     week: pair((x) => N(x * 7), ss, student),
+    free: dailyPair((credits) => (cpa ? `${nairaExact(credits * cpa * rate)} a day` : "No answers yet")),
     boards: input.premiumPlans.map((plan) => {
       const week = premiumWeekNaira(plan);
       return {
@@ -118,7 +137,10 @@ export function sparkCalc(input: CalcInput) {
   const all = {
     limit: pair((x) => `${dollars(x)} · ${N(x)}`, sp, platform),
     answers: pair(answers, sp, platform),
-    premium: pair((x) => (cpa ? `About ${wholeNumber(x / cpa / 3)}` : "No answers yet"), sp, platform),
+    premium: textPair(
+      cpa ? `About ${wholeNumber(sp / cpa / savedDaily)}` : "No answers yet",
+      daily === null ? `Type ${DAILY_CREDITS_MIN} to ${DAILY_CREDITS_MAX}` : cpa ? `About ${wholeNumber(platform / cpa / daily)}` : "No answers yet",
+    ),
     capped: textPair(ss > 0 ? String(Math.ceil(sp / ss)) : "No cap", student > 0 ? String(Math.ceil(platform / student)) : "No cap"),
     month: pair((x) => `${N(x * 30)} · ${dollars(x * 30)}`, sp, platform),
     balance: textPair(bal > 0 ? days(sp) : "Type your balance", bal > 0 ? days(platform) : "Type your balance"),
@@ -126,6 +148,13 @@ export function sparkCalc(input: CalcInput) {
   };
 
   const warnings: Warning[] = [];
+  const freeOverCap = cpa !== null && daily !== null && daily * cpa > student;
+  if (cpa && daily !== null && freeOverCap) {
+    warnings.push({
+      tone: "warning",
+      text: `Using ${daily} free ${daily === 1 ? "credit" : "credits"} costs about $${(daily * cpa).toFixed(4)}, more than the $${student.toFixed(4)} daily cap for each student, so students would be stopped before using what they were promised.`,
+    });
+  }
   if (platform > 0 && student >= platform) {
     warnings.push({
       tone: "danger",
@@ -160,8 +189,11 @@ export function sparkCalc(input: CalcInput) {
     warnings,
     costEach: cpa ? `$${cpa.toFixed(4)} (${nairaExact(cpa * rate)})` : "not known yet",
     costEachNaira: cpa ? nairaExact(cpa * rate) : null,
-    daily3: cpa ? nairaExact(3 * cpa * rate) : null,
-    daily3Week: cpa ? naira(21 * cpa * rate) : null,
+    /* For the sentence under the table: the typed number, or the saved one while the field can't be saved. */
+    dailyCredits: daily ?? savedDaily,
+    freeOverCap,
+    dailyCreditsCost: cpa ? nairaExact((daily ?? savedDaily) * cpa * rate) : null,
+    dailyCreditsWeekCost: cpa ? naira((daily ?? savedDaily) * 7 * cpa * rate) : null,
   };
 }
 
@@ -171,6 +203,9 @@ export function saveSummary(input: {
   savedStudent: number;
   platform: number;
   student: number;
+  /** Null when the server has no such setting. */
+  savedDaily: number | null;
+  daily: number | null;
   spentTodayUsd: number;
   savedRate: { overridePerUsd: number | null; marketPerUsd: number | null };
   nextOverride: number | null;
@@ -178,7 +213,10 @@ export function saveSummary(input: {
   const line = (before: number, after: number) => (before === after ? `No change, ${dollars(before)}` : `${dollars(before)} → ${dollars(after)}`);
   const rateText = (override: number | null) => (override ? `₦${wholeNumber(override)} (your own)` : "Market rate");
   const rateChanged = input.savedRate.overridePerUsd !== input.nextOverride;
+  const { savedDaily, daily } = input;
   return {
+    daily:
+      savedDaily === null || daily === null ? null : savedDaily === daily ? `No change, ${savedDaily}` : `${savedDaily} → ${daily}`,
     platform: line(input.savedPlatform, input.platform),
     student: line(input.savedStudent, input.student),
     rate: rateChanged

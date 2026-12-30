@@ -13,9 +13,13 @@ import { useState } from "react";
 import { toast } from "sonner";
 import {
   CHEAPEST_PACK_CREDIT_NAIRA,
+  DAILY_CREDITS_MAX,
+  DAILY_CREDITS_MIN,
   DEAREST_PACK_CREDIT_NAIRA,
   naira,
+  OLD_SERVER_DAILY_CREDITS,
   readAmount,
+  readDailyCredits,
   saveSummary,
   sparkCalc,
   type Pair,
@@ -89,6 +93,9 @@ export function LimitsPanel({
 }) {
   const saved = status.limits;
   const rate = status.naira;
+  /* Missing from an older server: the field is then left out. */
+  const savedDaily = (saved.premiumDailyCredits as number | undefined) ?? null;
+  const [dailyText, setDailyText] = useState(String(savedDaily ?? OLD_SERVER_DAILY_CREDITS));
   const [platform, setPlatform] = useState(saved.dailySpendLimitUsd.toFixed(2));
   const [student, setStudent] = useState(saved.studentDailySpendLimitUsd.toFixed(2));
   const [rateText, setRateText] = useState(String(Math.round(rate.perUsd * 100) / 100));
@@ -98,6 +105,8 @@ export function LimitsPanel({
 
   const platformValue = readAmount(platform);
   const studentValue = readAmount(student);
+  const dailyValue = savedDaily === null ? OLD_SERVER_DAILY_CREDITS : readDailyCredits(dailyText);
+  const dailyChanged = savedDaily !== null && dailyValue !== savedDaily;
   const typedRate = readAmount(rateText);
   const marketOrDefault = rate.marketPerUsd ?? 1400;
   /* An unchanged rate keeps whatever is saved; a new one becomes the
@@ -106,6 +115,7 @@ export function LimitsPanel({
   const rateValue = useMarket ? marketOrDefault : typedRate > 0 ? typedRate : rate.perUsd;
 
   const dirty =
+    dailyChanged ||
     platformValue !== saved.dailySpendLimitUsd ||
     studentValue !== saved.studentDailySpendLimitUsd ||
     nextOverride !== rate.overridePerUsd;
@@ -116,6 +126,8 @@ export function LimitsPanel({
     savedStudent: saved.studentDailySpendLimitUsd,
     platform: platformValue,
     student: studentValue,
+    savedDaily: savedDaily ?? OLD_SERVER_DAILY_CREDITS,
+    daily: dailyValue,
     nairaPerUsd: rateValue,
     balanceUsd: readAmount(balance),
     costPerAnswerUsd: status.lastSevenDays.costPerAnswerUsd,
@@ -129,6 +141,8 @@ export function LimitsPanel({
     savedStudent: saved.studentDailySpendLimitUsd,
     platform: platformValue,
     student: studentValue,
+    savedDaily,
+    daily: dailyValue,
     spentTodayUsd: status.today.spentUsd,
     savedRate: { overridePerUsd: rate.overridePerUsd, marketPerUsd: rate.marketPerUsd },
     nextOverride,
@@ -137,6 +151,7 @@ export function LimitsPanel({
   const save = useMutation({
     mutationFn: () =>
       adminSparkApi.setLimits({
+        ...(dailyChanged && dailyValue !== null ? { premiumDailyCredits: dailyValue } : {}),
         ...(platformValue !== saved.dailySpendLimitUsd ? { dailySpendLimitUsd: platformValue } : {}),
         ...(studentValue !== saved.studentDailySpendLimitUsd ? { studentDailySpendLimitUsd: studentValue } : {}),
         ...(nextOverride !== rate.overridePerUsd ? { nairaPerUsdOverride: nextOverride } : {}),
@@ -150,6 +165,7 @@ export function LimitsPanel({
   });
 
   const reset = () => {
+    setDailyText(String(savedDaily ?? OLD_SERVER_DAILY_CREDITS));
     setPlatform(saved.dailySpendLimitUsd.toFixed(2));
     setStudent(saved.studentDailySpendLimitUsd.toFixed(2));
     setRateText(String(Math.round(rate.perUsd * 100) / 100));
@@ -170,10 +186,32 @@ export function LimitsPanel({
     <section className="flex flex-col gap-3.5">
       <SectionTitle
         title="Spending limits"
-        description="Spark checks both before every answer. Try numbers on the left; the tables show what they mean before you save."
+        description="Spark checks both dollar limits before every answer. Try numbers on the left; the tables show what they mean before you save."
       />
       <div className="grid items-start gap-4 lg:grid-cols-[300px_minmax(0,1fr)]">
         <div className="flex flex-col gap-[18px] rounded-[var(--sb-radius-lg)] border border-[var(--sb-border)] bg-[var(--sb-surface-1)] p-[18px]">
+          {savedDaily !== null ? (
+            <div className="space-y-1.5">
+              <Field
+                label="Premium daily credits"
+                inputMode="numeric"
+                className={MONO}
+                value={dailyText}
+                onChange={(event) => {
+                  setDailyText(event.target.value);
+                }}
+              />
+              <p className={hintText}>
+                Free Spark messages a premium student gets each day, on each exam they paid for. They come back at midnight and do not add up.
+                A change works at once, for today too.
+              </p>
+              {dailyValue === null ? (
+                <SparkNote tone="danger">
+                  Premium daily credits must be a whole number from {DAILY_CREDITS_MIN} to {DAILY_CREDITS_MAX}.
+                </SparkNote>
+              ) : null}
+            </div>
+          ) : null}
           <div className="space-y-1.5">
             <Field
               label="Whole platform, per day (US$)"
@@ -248,7 +286,7 @@ export function LimitsPanel({
 
           {isSuperadmin ? (
             <div className="flex flex-wrap gap-2">
-              <Button type="button" disabled={!dirty || !rateInRange} onClick={() => setConfirmOpen(true)}>
+              <Button type="button" disabled={!dirty || !rateInRange || dailyValue === null} onClick={() => setConfirmOpen(true)}>
                 Save limits
               </Button>
               <Button type="button" variant="secondary" disabled={!dirty} onClick={reset}>
@@ -270,6 +308,7 @@ export function LimitsPanel({
               { label: "Cap for one day", pair: calc.one.cap },
               { label: "Answers that allows in a day", pair: calc.one.answers },
               { label: "What a student pays for that many bought credits", pair: calc.one.paid },
+              { label: "Free daily credits used up, cost to us", pair: calc.one.free },
               { label: "Cost to us if they hit the cap every day for a week", pair: calc.one.week },
               ...calc.one.boards.map((board) => ({
                 label: `That week next to a ${board.code} premium week (${naira(board.weekNaira)})`,
@@ -277,11 +316,18 @@ export function LimitsPanel({
               })),
             ]}
             footer={
-              calc.daily3 ? (
+              calc.dailyCreditsCost ? (
                 <>
-                  Premium&apos;s 3 free answers a day cost us about {calc.daily3} a day ({calc.daily3Week} a week). Only students with bought
-                  credits can get near the cap, and they pay ₦{CHEAPEST_PACK_CREDIT_NAIRA.toFixed(2)} to ₦{DEAREST_PACK_CREDIT_NAIRA} a credit for
-                  answers that cost us about {calc.costEachNaira}. The cap is there to stop a runaway chat or a bug, not normal use.
+                  Premium&apos;s free credits, {calc.dailyCredits} a day, pay for up to {calc.dailyCredits}{" "}
+                  {calc.dailyCredits === 1 ? "answer" : "answers"}, fewer in a long chat where one costs 2. All used, they cost us about{" "}
+                  {calc.dailyCreditsCost} a day ({calc.dailyCreditsWeekCost} a week).{" "}
+                  {calc.freeOverCap ? null : (
+                    <>
+                      Only students with bought credits can get near the cap, and they pay ₦{CHEAPEST_PACK_CREDIT_NAIRA.toFixed(2)} to ₦
+                      {DEAREST_PACK_CREDIT_NAIRA} a credit for answers that cost us about {calc.costEachNaira}.{" "}
+                    </>
+                  )}
+                  The cap is there to stop a runaway chat or a bug, not normal use.
                 </>
               ) : (
                 "The figures per answer fill in once Spark has answered students for a few days."
@@ -293,7 +339,7 @@ export function LimitsPanel({
             rows={[
               { label: "Limit for one day", pair: calc.all.limit },
               { label: "Answers it pays for in a day", pair: calc.all.answers },
-              { label: "Premium students using all 3 daily answers", pair: calc.all.premium },
+              { label: "Premium students using up their daily credits", pair: calc.all.premium },
               { label: "Students at their cap that it takes to reach it", pair: calc.all.capped },
               { label: "Cost if it is reached every day for 30 days", pair: calc.all.month },
               { label: "Your Claude balance lasts at least", pair: calc.all.balance },
@@ -311,6 +357,7 @@ export function LimitsPanel({
       <SparkDialog open={confirmOpen} title="Change Spark's limits?" busy={save.isPending} onClose={() => setConfirmOpen(false)}>
         <dl className="flex flex-col gap-2 text-[length:var(--sb-text-sm)]">
           {[
+            ...(summary.daily ? [["Premium daily credits", summary.daily]] : []),
             ["Whole platform, per day", summary.platform],
             ["Each student, per day", summary.student],
             ["Naira per dollar", summary.rate],

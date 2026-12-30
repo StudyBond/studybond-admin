@@ -57,7 +57,7 @@ export default function SparkPage() {
   }
 
   const data = status.data;
-  const limitsKey = [data.limits.dailySpendLimitUsd, data.limits.studentDailySpendLimitUsd, data.naira.perUsd, data.naira.overridePerUsd].join(":");
+  const limitsKey = [data.limits.dailySpendLimitUsd, data.limits.studentDailySpendLimitUsd, data.naira.perUsd, data.naira.overridePerUsd, data.limits.premiumDailyCredits].join(":");
 
   return (
     <div className="sb-enter space-y-8 pb-2">

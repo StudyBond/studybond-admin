@@ -1,3 +1,6 @@
+import type { AdminSparkHistoryItem } from "@/lib/api/types";
+import { formatInteger } from "@/lib/utils/format";
+
 /* Times on this page are Lagos times: the limits reset at Lagos midnight. */
 
 const LAGOS = "Africa/Lagos";
@@ -52,3 +55,35 @@ export function initials(fullName: string) {
 }
 
 export const usd = (value: number, places = 2) => `$${value.toFixed(places)}`;
+
+type Limits = NonNullable<AdminSparkHistoryItem["limits"]>;
+
+const money = (value: number | null) => (value === null ? "no limit" : usd(value));
+const nairaRate = (value: number | null) => (value === null ? "market rate" : `₦${formatInteger(value)}`);
+
+/* Older log rows, and older servers, have no daily credits number. */
+const creditsChanged = ({ before, after }: Limits) =>
+  typeof before.premiumDailyCredits === "number" &&
+  typeof after.premiumDailyCredits === "number" &&
+  before.premiumDailyCredits !== after.premiumDailyCredits;
+
+export function limitsNote(limits: Limits) {
+  const { before, after } = limits;
+  const parts: string[] = [];
+  if (creditsChanged(limits)) parts.push(`Daily credits ${before.premiumDailyCredits} → ${after.premiumDailyCredits}`);
+  if (before.daily !== after.daily) parts.push(`Platform ${money(before.daily)} → ${money(after.daily)}`);
+  if (before.student !== after.student) parts.push(`Student ${money(before.student)} → ${money(after.student)}`);
+  if (before.nairaOverride !== after.nairaOverride) parts.push(`Naira rate ${nairaRate(before.nairaOverride)} → ${nairaRate(after.nairaOverride)}`);
+  return parts.length ? parts.join(" · ") : "No change";
+}
+
+/** A title of its own when only one of these changed, else null. */
+export function limitsTitle(limits: Limits) {
+  const { before, after } = limits;
+  if (before.daily !== after.daily || before.student !== after.student) return null;
+  const rate = before.nairaOverride !== after.nairaOverride;
+  const credits = creditsChanged(limits);
+  if (rate && !credits) return "Naira rate changed";
+  if (credits && !rate) return "Daily credits changed";
+  return null;
+}

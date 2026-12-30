@@ -183,8 +183,9 @@ describe("news form", () => {
 });
 
 describe("guide topics", () => {
-  it("allows only the price fill-in", () => {
+  it("allows only the fill-ins Spark knows", () => {
     expect(topicProblems(topicDraft(topic()))).toEqual({});
+    expect(topicProblems({ title: "T", body: "Premium gets {{premium_daily_credits}} a day.", hidden: false })).toEqual({});
     expect(topicProblems({ title: "T", body: "Pay {{price}}", hidden: false }).body).toContain("{{price}}");
     expect(topicProblems({ title: "T", body: "{{ premium_price }}", hidden: false }).body).toBeDefined();
   });

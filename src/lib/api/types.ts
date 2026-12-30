@@ -591,7 +591,7 @@ export type AdminSparkNews = {
   updatedBy: AdminSparkEditor | null;
 };
 export type AdminSparkBoard = { code: string; name: string };
-export type AdminSparkFillIn = { name: "premium_price"; now: string };
+export type AdminSparkFillIn = { name: "premium_price" | "premium_daily_credits"; now: string };
 export type AdminSparkKnowledge = {
   topics: AdminSparkTopic[];
   news: AdminSparkNews[];

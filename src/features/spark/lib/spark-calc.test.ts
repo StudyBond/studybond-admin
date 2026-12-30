@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clockAt, paceText, premiumWeekNaira, readAmount, saveSummary, sparkCalc, type CalcInput } from "./spark-calc";
+import { clockAt, paceText, premiumWeekNaira, readAmount, readDailyCredits, saveSummary, sparkCalc, type CalcInput } from "./spark-calc";
 
 const JAMB = { code: "JAMB", name: "JAMB UTME", priceNaira: 4000, durationMonths: 6 };
 const UI = { code: "UI", name: "UI Post-UTME", priceNaira: 5000, durationMonths: 5 };
@@ -11,6 +11,8 @@ const mockup = (over: Partial<CalcInput> = {}): CalcInput => ({
   savedStudent: 0.15,
   platform: 1,
   student: 0.2,
+  savedDaily: 5,
+  daily: 5,
   nairaPerUsd: 1400,
   balanceUsd: 5,
   costPerAnswerUsd: 0.0013,
@@ -45,7 +47,7 @@ describe("Spark limits calculator", () => {
     const { all } = sparkCalc(mockup());
     expect(all.limit).toEqual({ now: "$1.00 · ₦1,400", next: "$1.00 · ₦1,400", changed: false });
     expect(all.answers.now).toBe("About 769");
-    expect(all.premium.now).toBe("About 256");
+    expect(all.premium.now).toBe("About 154");
     expect(all.capped).toEqual({ now: "7", next: "5", changed: true });
     expect(all.month.now).toBe("₦42,000 · $30.00");
     expect(all.balance.now).toBe("5 days");
@@ -83,14 +85,49 @@ describe("Spark limits calculator", () => {
       savedStudent: 0.15,
       platform: 0.4,
       student: 0.15,
+      savedDaily: 5,
+      daily: 8,
       spentTodayUsd: 0.42,
       savedRate: { overridePerUsd: null, marketPerUsd: 1387 },
       nextOverride: 1600,
     });
     expect(summary.platform).toBe("$1.00 → $0.40");
     expect(summary.student).toBe("No change, $0.15");
+    expect(summary.daily).toBe("5 → 8");
     expect(summary.rate).toBe("Market rate → ₦1,600 (your own)");
     expect(summary.warning).toContain("$0.42");
-    expect(saveSummary({ ...{ savedPlatform: 1, savedStudent: 0.15, platform: 2, student: 0.15, spentTodayUsd: 0.42 }, savedRate: { overridePerUsd: null, marketPerUsd: null }, nextOverride: null }).warning).toBeNull();
+    expect(saveSummary({ ...{ savedPlatform: 1, savedStudent: 0.15, platform: 2, student: 0.15, savedDaily: 5, daily: 5, spentTodayUsd: 0.42 }, savedRate: { overridePerUsd: null, marketPerUsd: null }, nextOverride: null }).warning).toBeNull();
+  });
+
+  it("reads daily credits only as a whole number from 1 to 20", () => {
+    expect(["1", " 8 ", "20"].map(readDailyCredits)).toEqual([1, 8, 20]);
+    for (const bad of ["", "0", "21", "2.5", "-5", "1e1", "five"]) expect(readDailyCredits(bad), bad).toBeNull();
+  });
+
+  it("uses the saved credits for Now and the typed ones for With your numbers", () => {
+    const calc = sparkCalc(mockup({ savedDaily: 5, daily: 10 }));
+    expect(calc.one.free).toEqual({ now: "₦9.10 a day", next: "₦18.20 a day", changed: true });
+    expect(calc.all.premium).toEqual({ now: "About 154", next: "About 77", changed: true });
+    expect(calc.dailyCredits).toBe(10);
+    expect(calc.dailyCreditsCost).toBe("₦18.20");
+    expect(calc.dailyCreditsWeekCost).toBe("₦127");
+  });
+
+  it("never shows NaN or Infinity for wrong or empty credits", () => {
+    for (const costPerAnswerUsd of [0.0013, null]) {
+      const calc = sparkCalc(mockup({ daily: null, costPerAnswerUsd }));
+      expect(calc.one.free.next).toBe("Type 1 to 20");
+      expect(calc.all.premium.next).toBe("Type 1 to 20");
+      expect(JSON.stringify(calc)).not.toMatch(/NaN|Infinity/);
+    }
+  });
+
+  it("warns when the free credits cost more than a student's daily cap", () => {
+    const warned = (input: Partial<CalcInput>) => sparkCalc(mockup(input)).warnings.some((w) => w.text.includes("promised"));
+    expect(warned({ daily: 20, student: 0.02 })).toBe(true);
+    expect(warned({ daily: 20, student: 0.026 })).toBe(false);
+    expect(warned({ daily: null, student: 0.001 })).toBe(false);
+    expect(sparkCalc(mockup({ daily: 20, student: 0.02 })).freeOverCap).toBe(true);
+    expect(sparkCalc(mockup()).freeOverCap).toBe(false);
   });
 });

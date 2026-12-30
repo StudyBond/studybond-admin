@@ -3,10 +3,7 @@
 import { DataTable, type Column } from "@/components/ui/data-table";
 import { SectionTitle } from "@/components/ui/page-header";
 import type { AdminSparkHistoryItem } from "@/lib/api/types";
-import { formatInteger } from "@/lib/utils/format";
-import { lagosDayTime, shortName, usd } from "./lib/spark-format";
-
-type Snapshot = NonNullable<AdminSparkHistoryItem["limits"]>["before"];
+import { lagosDayTime, limitsNote, limitsTitle, shortName, usd } from "./lib/spark-format";
 
 const WHAT: Record<string, string> = {
   PAUSED: "Paused",
@@ -19,25 +16,9 @@ const WHAT: Record<string, string> = {
 
 const BY_SPARK = new Set(["LIMIT_REACHED", "BACK_ON_AT_MIDNIGHT"]);
 
-const money = (value: number | null) => (value === null ? "no limit" : usd(value));
-const rate = (value: number | null) => (value === null ? "market rate" : `₦${formatInteger(value)}`);
-
-function limitsNote({ before, after }: { before: Snapshot; after: Snapshot }) {
-  const parts: string[] = [];
-  if (before.daily !== after.daily) parts.push(`Platform ${money(before.daily)} → ${money(after.daily)}`);
-  if (before.student !== after.student) parts.push(`Student ${money(before.student)} → ${money(after.student)}`);
-  if (before.nairaOverride !== after.nairaOverride) parts.push(`Naira rate ${rate(before.nairaOverride)} → ${rate(after.nairaOverride)}`);
-  return parts.length ? parts.join(" · ") : "No change";
-}
-
 function what(item: AdminSparkHistoryItem) {
-  if (item.kind === "LIMITS_CHANGED" && item.limits) {
-    const { before, after } = item.limits;
-    if (before.daily === after.daily && before.student === after.student && before.nairaOverride !== after.nairaOverride) {
-      return "Naira rate changed";
-    }
-  }
-  return WHAT[item.kind] ?? item.action;
+  const only = item.kind === "LIMITS_CHANGED" && item.limits ? limitsTitle(item.limits) : null;
+  return only ?? WHAT[item.kind] ?? item.action;
 }
 
 function note(item: AdminSparkHistoryItem): { text: string; mono?: boolean } {
