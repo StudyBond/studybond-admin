@@ -18,6 +18,15 @@ export function lagosDayTime(iso: string) {
   return `${day}, ${lagosTime(iso)}`;
 }
 
+/** The same, with the year once it isn't this year: payments are kept for good. */
+export function lagosDayTimeYear(iso: string, now = new Date()) {
+  const year = (date: Date) => date.toLocaleDateString("en-GB", { year: "numeric", timeZone: LAGOS });
+  const then = new Date(iso);
+  if (year(then) === year(now)) return lagosDayTime(iso);
+  const day = then.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: LAGOS });
+  return `${day}, ${lagosTime(iso)}`;
+}
+
 /** "Mon 21 Dec" from a "2026-12-21" day key. */
 export function dayKeyLabel(key: string) {
   return new Date(`${key}T12:00:00Z`).toLocaleDateString("en-GB", {

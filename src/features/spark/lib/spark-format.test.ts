@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { limitsNote, limitsTitle } from "./spark-format";
+import { lagosDayTimeYear, limitsNote, limitsTitle } from "./spark-format";
 
 const side = (over: Record<string, unknown> = {}) => ({
   daily: 1,
@@ -7,6 +7,14 @@ const side = (over: Record<string, unknown> = {}) => ({
   nairaOverride: null,
   premiumDailyCredits: 5,
   ...over,
+});
+
+describe("Lagos times with a year", () => {
+  it("adds the year only when it isn't this year in Lagos", () => {
+    const now = new Date("2026-12-31T23:30:00.000Z"); // already 2027 in Lagos
+    expect(lagosDayTimeYear("2026-12-31T23:10:00.000Z", now)).toBe("1 Jan, 12:10 am");
+    expect(lagosDayTimeYear("2026-12-19T18:05:00.000Z", now)).toBe("19 Dec 2026, 7:05 pm");
+  });
 });
 
 describe("the change log's limit lines", () => {

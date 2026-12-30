@@ -43,6 +43,10 @@ describe("Spark limits calculator", () => {
     expect(one.boards.map((board) => board.times.now)).toEqual(["9.6 times", "6.4 times"]);
   });
 
+  it("prices bought credits from the cheapest pack it is given", () => {
+    expect(sparkCalc(mockup({ cheapestCreditNaira: 10 })).one.paid.now).toBe("₦1,150+");
+  });
+
   it("fills the Whole platform table, and unchanged rows are not marked", () => {
     const { all } = sparkCalc(mockup());
     expect(all.limit).toEqual({ now: "$1.00 · ₦1,400", next: "$1.00 · ₦1,400", changed: false });

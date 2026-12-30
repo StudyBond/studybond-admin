@@ -9,9 +9,9 @@
  */
 
 /** What a student pays per credit in the cheapest pack (160 for ₦1,200).
-    Packs aren't built yet, so it is a fixed number here. */
+    Used only until the real packs load, or when they can't. */
 export const CHEAPEST_PACK_CREDIT_NAIRA = 7.5;
-/** The dearest pack (20 for ₦200), for the "₦7.50 to ₦10" line. */
+/** The dearest pack (20 for ₦200), used the same way. */
 export const DEAREST_PACK_CREDIT_NAIRA = 10;
 
 const DAYS_PER_MONTH = 30.4375;
@@ -44,6 +44,8 @@ export type CalcInput = {
   /** Hours since Lagos midnight, for today's pace. */
   hoursToday: number;
   premiumPlans: PremiumPlan[];
+  /** What a bought credit costs in the cheapest pack. */
+  cheapestCreditNaira?: number;
 };
 
 /** Reads a typed amount. "1,400" and "$1.50" both work; nonsense is 0. */
@@ -110,14 +112,14 @@ export function sparkCalc(input: CalcInput) {
   const N = (usd: number) => naira(usd * rate);
   const answers = (usd: number) => (cpa ? `About ${wholeNumber(usd / cpa)}` : "No answers yet");
   const { savedPlatform: sp, savedStudent: ss, platform, student, spentTodayUsd: spent, hoursToday, balanceUsd: bal } = input;
-  const { savedDaily, daily } = input;
+  const { savedDaily, daily, cheapestCreditNaira: creditNaira = CHEAPEST_PACK_CREDIT_NAIRA } = input;
   const dailyPair = (format: (credits: number) => string): Pair =>
     textPair(format(savedDaily), daily === null ? `Type ${DAILY_CREDITS_MIN} to ${DAILY_CREDITS_MAX}` : format(daily));
 
   const one = {
     cap: pair((x) => `${dollars(x)} · ${N(x)}`, ss, student),
     answers: pair(answers, ss, student),
-    paid: pair((x) => (cpa ? `₦${wholeNumber(Math.floor(x / cpa) * CHEAPEST_PACK_CREDIT_NAIRA)}+` : "Not known yet"), ss, student),
+    paid: pair((x) => (cpa ? `₦${wholeNumber(Math.floor(x / cpa) * creditNaira)}+` : "Not known yet"), ss, student),
     week: pair((x) => N(x * 7), ss, student),
     free: dailyPair((credits) => (cpa ? `${nairaExact(credits * cpa * rate)} a day` : "No answers yet")),
     boards: input.premiumPlans.map((plan) => {
