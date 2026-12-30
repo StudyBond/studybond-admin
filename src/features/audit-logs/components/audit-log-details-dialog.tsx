@@ -92,6 +92,8 @@ const FIELD_LABELS: Record<string, string> = {
   fromInstitutionCode: "Moved from",
   toInstitutionCode: "Moved to",
   movedCount: "Questions moved",
+  priceNaira: "Price in naira",
+  packsOnSale: "Selling credit packs",
 };
 
 const TARGET_NAMES: Record<string, string> = {
@@ -126,6 +128,8 @@ function describeTarget(log: AdminAuditLogEntry) {
   const action: string = log.action;
   if (action === "QUESTIONS_BULK_UPLOADED") return "Bulk question upload";
   if (action === "QUESTIONS_BATCH_MOVED") return "Upload moved to another board";
+  if (action === "SPARK_PACKS_SWITCHED") return "Selling Spark credit packs";
+  if (action === "SPARK_PACK_UPDATED") return `Spark credit pack ${log.targetId?.replace("spark-pack:", "") ?? ""}`.trim();
   const name = TARGET_NAMES[log.targetType] ?? log.targetType;
   return log.targetId ? `${name} #${log.targetId}` : name;
 }
@@ -201,6 +205,10 @@ function EditedQuestion({ metadata }: { metadata: Metadata }) {
     return <Note>The question was saved without changing any field.</Note>;
   }
 
+  return <ChangedFields changedFields={changedFields} changes={changes} />;
+}
+
+function ChangedFields({ changedFields, changes }: { changedFields: string[]; changes: Metadata }) {
   return (
     <Section
       title={
@@ -243,6 +251,16 @@ function EditedQuestion({ metadata }: { metadata: Metadata }) {
       </ul>
     </Section>
   );
+}
+
+/** Spark packs store the whole pack before and after, so work out what moved. */
+function BeforeAndAfter({ metadata }: { metadata: Metadata }) {
+  const before = isRecord(metadata.before) ? metadata.before : {};
+  const after = isRecord(metadata.after) ? metadata.after : {};
+  const changedFields = Object.keys(after).filter((key) => before[key] !== after[key]);
+  if (!changedFields.length) return <OtherDetails metadata={metadata} />;
+  const changes = Object.fromEntries(changedFields.map((key) => [key, { from: before[key], to: after[key] }]));
+  return <ChangedFields changedFields={changedFields} changes={changes} />;
 }
 
 function QuestionCopy({ metadata }: { metadata: Metadata }) {
@@ -389,6 +407,8 @@ export function AuditLogDetailsDialog({
     details = <BulkUpload metadata={metadata} />;
   } else if (action === "QUESTIONS_BATCH_MOVED") {
     details = <BatchMove metadata={metadata} />;
+  } else if (action === "SPARK_PACK_UPDATED" || action === "SPARK_PACKS_SWITCHED") {
+    details = <BeforeAndAfter metadata={metadata} />;
   } else {
     details = <OtherDetails metadata={metadata} />;
   }

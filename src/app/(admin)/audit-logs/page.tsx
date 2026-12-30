@@ -90,6 +90,8 @@ const ACTION_LABELS: Record<string, string> = {
   REPORT_RESOLVED: "Report resolved",
   REPORT_HARD_DELETED: "Report deleted",
   EMAIL_SYSTEM_TOGGLED: "Email system toggled",
+  SPARK_PACK_UPDATED: "Spark pack changed",
+  SPARK_PACKS_SWITCHED: "Spark packs switched on or off",
   UNAUTHORIZED_ACTION_ATTEMPT: "Unauthorized attempt",
 };
 
@@ -130,6 +132,9 @@ const ACTION_OPTIONS = [
   { label: "Content · Report reviewed", value: "REPORT_REVIEWED" },
   { label: "Content · Report resolved", value: "REPORT_RESOLVED" },
   { label: "Content · Report deleted", value: "REPORT_HARD_DELETED" },
+
+  { label: "Spark · Credit pack changed", value: "SPARK_PACK_UPDATED" },
+  { label: "Spark · Packs switched on or off", value: "SPARK_PACKS_SWITCHED" },
 
   { label: "System · Email system toggled", value: "EMAIL_SYSTEM_TOGGLED" },
 ];
