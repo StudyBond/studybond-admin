@@ -23,6 +23,9 @@ export const DIFFICULTY_SUGGESTIONS = ["Beginner", "Intermediate", "Advanced"] a
 export const QUESTION_POOL_OPTIONS = [
   { value: "FREE_EXAM", label: "Free exam pool" },
   { value: "REAL_BANK", label: "Real past questions" },
+  // Typed for the smart notes before the rest of their year: practised from the
+  // note, left out of exams and duels until moved to "Real past questions".
+  { value: "NOTES_ONLY", label: "Notes only (not in exams)" },
   { value: "PRACTICE", label: "Practice pool" },
 ] as const;
 
@@ -109,7 +112,7 @@ export function normalizeQuestionSource(
   let nextType = questionType;
   let nextPool = questionPool;
 
-  if (nextPool === "FREE_EXAM" || nextPool === "REAL_BANK") {
+  if (nextPool === "FREE_EXAM" || nextPool === "REAL_BANK" || nextPool === "NOTES_ONLY") {
     nextType = "real_past_question";
   }
 
