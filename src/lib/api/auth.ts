@@ -6,13 +6,16 @@ import type {
   AuthVerifyOtpInput,
   AuthVerifyOtpResponse,
 } from "@/lib/api/types";
+import { clearAdminStepUp } from "@/lib/auth/admin-step-up";
 
 export type LoginInput = AuthLoginInput;
 
 export type VerifyOtpInput = AuthVerifyOtpInput;
 
+// A step-up belongs to one sign-in, so signing in or out drops the old one.
 export const authApi = {
   login(payload: LoginInput) {
+    clearAdminStepUp();
     return apiClient<AuthLoginResponse>("/api/auth/login", {
       method: "POST",
       body: JSON.stringify(payload),
@@ -28,6 +31,7 @@ export const authApi = {
     return apiClient<AuthMeResponse>("/api/auth/me");
   },
   logout() {
+    clearAdminStepUp();
     return apiClient<{ message: string }>("/api/auth/logout", {
       method: "POST",
     });

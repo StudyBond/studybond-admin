@@ -20,15 +20,15 @@ import { createPortal } from "react-dom";
  */
 export function UnsavedChangesDialog({
   open,
-  what,
+  description = "You changed this question and have not saved it. If you carry on, those changes are lost.",
   isSaving,
   onSave,
   onLeave,
   onStay,
 }: {
   open: boolean;
-  /** What was changed: "question" or "note". */
-  what: string;
+  /** Says what is unsaved. */
+  description?: string;
   isSaving: boolean;
   onSave: () => void;
   onLeave: () => void;
@@ -112,8 +112,7 @@ export function UnsavedChangesDialog({
               id={descriptionId}
               className="text-[length:var(--sb-text-sm)] text-[var(--sb-text-secondary)]"
             >
-              You changed this {what} and have not saved it. If you carry on,
-              those changes are lost.
+              {description}
             </p>
           </div>
         </div>

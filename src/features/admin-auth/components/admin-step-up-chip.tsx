@@ -87,8 +87,8 @@ export function AdminStepUpChip() {
           </p>
           <p className="mt-1 text-[length:var(--sb-text-base)] leading-relaxed text-[var(--sb-text-secondary)]">
             You can grant premium and change roles until{" "}
-            {formatDateTime(stepUp.expiresAt)}. This applies to this browser
-            only.
+            {formatDateTime(stepUp.expiresAt)}. This covers every tab
+            in this browser.
           </p>
 
           <Button

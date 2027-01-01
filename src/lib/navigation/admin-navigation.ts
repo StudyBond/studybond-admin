@@ -1,12 +1,16 @@
 import type { LucideIcon } from "lucide-react";
 import {
   BellRing,
+  BookOpen,
   BookType,
   Building2,
   CalendarDays,
   ChartNoAxesCombined,
+  Clapperboard,
   ClipboardCheck,
+  Coins,
   FileWarning,
+  Flame,
   Gift,
   GraduationCap,
   Images,
@@ -133,6 +137,12 @@ export const adminNavigation: AdminNavGroup[] = [
         description: "Read, fix and check the notes students study from",
       },
       {
+        href: "/videos",
+        label: "Videos",
+        icon: Clapperboard,
+        description: "Our YouTube videos and the questions they explain",
+      },
+      {
         href: "/words",
         label: "Word of the day",
         icon: BookType,
@@ -229,6 +239,26 @@ export const adminNavigation: AdminNavGroup[] = [
         label: "Alerts and news",
         icon: BellRing,
         description: "Pause alerts, and write notices for students",
+      },
+      {
+        href: "/spark",
+        label: "Spark",
+        icon: Flame,
+        description: "The AI tutor: switch it off, set its spending, give credits",
+        children: [
+          {
+            href: "/spark/knowledge",
+            label: "What Spark knows",
+            icon: BookOpen,
+            description: "The StudyBond guide and latest news Spark may use",
+          },
+          {
+            href: "/spark/packs",
+            label: "Credit packs",
+            icon: Coins,
+            description: "What students pay for Spark credits, and their payments",
+          },
+        ],
       },
       {
         href: "/audit-logs",

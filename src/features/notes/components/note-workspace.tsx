@@ -113,7 +113,7 @@ export function NoteWorkspace({ detail }: { detail: NoteDetail }) {
   useEffect(() => {
     draftRef.current = { isDirty: () => isDirty, save };
   });
-  const { dialog } = useLeaveGuard(draftRef, "note");
+  const { dialog } = useLeaveGuard(draftRef, "You changed this note and have not saved it. If you carry on, those changes are lost.");
 
   function openQuestions(of: string) {
     setQuestionsOf(of);

@@ -4,11 +4,12 @@ export type StoredAdminStepUp = {
   expiresAt: string;
 };
 
+// localStorage, so one verification covers every tab. sessionStorage is per tab.
 const STORAGE_KEY = "studybond_admin_step_up";
 const CHANGE_EVENT = "studybond:admin-step-up-change";
 
 function canUseStorage() {
-  return typeof window !== "undefined" && typeof window.sessionStorage !== "undefined";
+  return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
 }
 
 function isValidStepUpRecord(value: unknown): value is StoredAdminStepUp {
@@ -40,7 +41,7 @@ export function readAdminStepUp(): StoredAdminStepUp | null {
     return null;
   }
 
-  const raw = window.sessionStorage.getItem(STORAGE_KEY);
+  const raw = window.localStorage.getItem(STORAGE_KEY);
   if (!raw) {
     return null;
   }
@@ -48,13 +49,13 @@ export function readAdminStepUp(): StoredAdminStepUp | null {
   try {
     const parsed = JSON.parse(raw) as unknown;
     if (!isValidStepUpRecord(parsed) || hasExpired(parsed.expiresAt)) {
-      window.sessionStorage.removeItem(STORAGE_KEY);
+      window.localStorage.removeItem(STORAGE_KEY);
       return null;
     }
 
     return parsed;
   } catch {
-    window.sessionStorage.removeItem(STORAGE_KEY);
+    window.localStorage.removeItem(STORAGE_KEY);
     return null;
   }
 }
@@ -64,7 +65,7 @@ export function writeAdminStepUp(payload: StoredAdminStepUp) {
     return;
   }
 
-  window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
   dispatchChange();
 }
 
@@ -73,7 +74,7 @@ export function clearAdminStepUp() {
     return;
   }
 
-  window.sessionStorage.removeItem(STORAGE_KEY);
+  window.localStorage.removeItem(STORAGE_KEY);
   dispatchChange();
 }
 

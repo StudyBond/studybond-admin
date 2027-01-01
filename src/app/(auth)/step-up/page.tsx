@@ -155,8 +155,8 @@ export default function StepUpPage() {
                 You are cleared to continue
               </h1>
               <p className="mt-1.5 text-[length:var(--sb-text-base)] text-[var(--sb-text-secondary)]">
-                This lasts until {formatDateTime(stepUp.expiresAt)}, in this
-                browser only. Clear it when you have finished.
+                This lasts until {formatDateTime(stepUp.expiresAt)}, in every
+                tab of this browser. Clear it when you have finished.
               </p>
 
               <div className="mt-5 flex flex-col gap-2 sm:flex-row">
@@ -185,7 +185,7 @@ export default function StepUpPage() {
                 {/* Names what you were trying to do, in the calling page's words. */}
                 <span className="text-[var(--sb-text)]">{intent}</span> needs a
                 second check. We will email you a code to confirm it is really
-                you. Verifying lasts for this browser session only.
+                you. It lasts a few minutes and covers every tab in this browser.
               </p>
 
               {/* ── Step 1 ─────────────────────────────────── */}
